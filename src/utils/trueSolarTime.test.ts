@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { calculateTrueSolarTime, formatCorrectionInfo } from './trueSolarTime';
 import { calculateEquationOfTime } from './equationOfTime';
 import { getCityByKey } from './cities';

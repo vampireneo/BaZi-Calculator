@@ -579,14 +579,13 @@ const HONGLUAN: Record<string, string> = {
  * 天赦日查詢
  * 特定日柱組合
  */
-const TIANSHE: Array<{ season: string[]; dayStem: string; dayBranch: string }> =
-  [
-    { season: ['寅', '卯'], dayStem: '戊', dayBranch: '寅' }, // 春季戊寅日
-    { season: ['巳', '午'], dayStem: '甲', dayBranch: '午' }, // 夏季甲午日
-    { season: ['申', '酉'], dayStem: '戊', dayBranch: '申' }, // 秋季戊申日
-    { season: ['亥', '子'], dayStem: '甲', dayBranch: '子' }, // 冬季甲子日
-    { season: ['辰', '戌', '丑', '未'], dayStem: '戊', dayBranch: '辰' }, // 四季月戊辰日
-  ];
+const TIANSHE: Array<{ season: string[]; dayStem: string; dayBranch: string }> = [
+  { season: ['寅', '卯'], dayStem: '戊', dayBranch: '寅' }, // 春季戊寅日
+  { season: ['巳', '午'], dayStem: '甲', dayBranch: '午' }, // 夏季甲午日
+  { season: ['申', '酉'], dayStem: '戊', dayBranch: '申' }, // 秋季戊申日
+  { season: ['亥', '子'], dayStem: '甲', dayBranch: '子' }, // 冬季甲子日
+  { season: ['辰', '戌', '丑', '未'], dayStem: '戊', dayBranch: '辰' }, // 四季月戊辰日
+];
 
 /**
  * 陰陽差錯查詢表
@@ -668,16 +667,7 @@ const LIUXIU: string[] = ['丙午', '丁未', '戊子', '己丑', '癸巳', '癸
  * 八專日查詢表
  * 特定日柱組合，主專一之氣
  */
-const BAZHUAN: string[] = [
-  '甲寅',
-  '乙卯',
-  '戊辰',
-  '己未',
-  '庚申',
-  '辛酉',
-  '壬子',
-  '癸亥',
-];
+const BAZHUAN: string[] = ['甲寅', '乙卯', '戊辰', '己未', '庚申', '辛酉', '壬子', '癸亥'];
 
 /**
  * 弔客查詢表
@@ -1095,17 +1085,7 @@ const LONGDE: Record<string, string> = {
  * 孤鸞煞查詢表
  * 特定日柱組合
  */
-const GULUAN: string[] = [
-  '乙巳',
-  '丁巳',
-  '辛亥',
-  '戊申',
-  '壬寅',
-  '戊午',
-  '壬子',
-  '丙午',
-  '丙子',
-];
+const GULUAN: string[] = ['乙巳', '丁巳', '辛亥', '戊申', '壬寅', '戊午', '壬子', '丙午', '丙子'];
 
 /**
  * 四廢查詢表
@@ -1436,15 +1416,7 @@ const TIESAZHOU_MALE: Record<string, string> = {
  * 九醜查詢表
  * 特定日柱組合
  */
-const JIUCHOU: string[] = [
-  '庚戌',
-  '辛亥',
-  '壬寅',
-  '癸巳',
-  '丁丑',
-  '戊子',
-  '己卯',
-];
+const JIUCHOU: string[] = ['庚戌', '辛亥', '壬寅', '癸巳', '丁丑', '戊子', '己卯'];
 
 /**
  * 闌干查詢表
@@ -1785,10 +1757,7 @@ const QIANGWAI_TAOHUA = (hourBranch: string, taohuaBranch: string): boolean => {
 /**
  * 遍野桃花：月支為桃花
  */
-const BIANYE_TAOHUA = (
-  monthBranch: string,
-  taohuaBranch: string
-): boolean => {
+const BIANYE_TAOHUA = (monthBranch: string, taohuaBranch: string): boolean => {
   return monthBranch === taohuaBranch;
 };
 
@@ -1801,20 +1770,7 @@ const DAOCHA_TAOHUA = (yearBranch: string, taohuaBranch: string): boolean => {
 
 // 有效的天干和地支常量（用於輸入驗證）
 const VALID_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-const VALID_BRANCHES = [
-  '子',
-  '丑',
-  '寅',
-  '卯',
-  '辰',
-  '巳',
-  '午',
-  '未',
-  '申',
-  '酉',
-  '戌',
-  '亥',
-];
+const VALID_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 
 /**
  * 驗證天干是否有效
@@ -1842,7 +1798,7 @@ export function calculateBaZiShenSha(
   yearPillar: Pillar,
   monthPillar: Pillar,
   dayPillar: Pillar,
-  hourPillar: Pillar
+  hourPillar: Pillar,
 ): BaZiShenSha[] {
   const shenShaList: BaZiShenSha[] = [];
   const dayStem = dayPillar.heavenlyStem;
@@ -1912,9 +1868,7 @@ export function calculateBaZiShenSha(
   /**
    * 查找地支匹配多個目標的柱位（用於天乙貴人、太極貴人等）
    */
-  const findBranchPositionsMultiple = (
-    targets: string[] | undefined
-  ): string[] => {
+  const findBranchPositionsMultiple = (targets: string[] | undefined): string[] => {
     if (!targets) return [];
     const positions: string[] = [];
     allBranches.forEach(({ branch, position }) => {
@@ -1930,7 +1884,7 @@ export function calculateBaZiShenSha(
    */
   const findBranchPositionsDual = (
     target1: string | undefined,
-    target2: string | undefined
+    target2: string | undefined,
   ): string[] => {
     const positions: string[] = [];
     allBranches.forEach(({ branch, position }) => {
@@ -1950,7 +1904,7 @@ export function calculateBaZiShenSha(
     positions: string[],
     name: string,
     type: '吉' | '凶' | '中',
-    description: string
+    description: string,
   ): void => {
     if (positions.length > 0) {
       shenShaList.push({ name, type, description, positions });
@@ -1976,7 +1930,7 @@ export function calculateBaZiShenSha(
    */
   const findBranchPositionsExclude = (
     target: string | undefined,
-    excludePosition: string
+    excludePosition: string,
   ): string[] => {
     if (!target) return [];
     const positions: string[] = [];
@@ -1995,7 +1949,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsMultiple(TIANYI_GUIREN[dayStem]),
     '天乙貴人',
     '吉',
-    '逢凶化吉、遇難呈祥，主貴人相助'
+    '逢凶化吉、遇難呈祥，主貴人相助',
   );
 
   // 2. 文昌貴人（以日干查）
@@ -2003,7 +1957,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(WENCHANG[dayStem]),
     '文昌貴人',
     '吉',
-    '主聰明智慧、學業有成、利於考試'
+    '主聰明智慧、學業有成、利於考試',
   );
 
   // 3. 桃花（以日支或年支查）
@@ -2011,7 +1965,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(TAOHUA[dayBranch], TAOHUA[yearBranch]),
     '桃花',
     '中',
-    '主人緣佳、異性緣好，但須防桃色糾紛'
+    '主人緣佳、異性緣好，但須防桃色糾紛',
   );
 
   // 4. 驛馬（以日支或年支查）
@@ -2019,7 +1973,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(YIMA[dayBranch], YIMA[yearBranch]),
     '驛馬',
     '中',
-    '主奔波勞碌、適合外出發展、有遷移變動'
+    '主奔波勞碌、適合外出發展、有遷移變動',
   );
 
   // 5. 華蓋（以日支或年支查）
@@ -2027,7 +1981,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(HUAGAI[dayBranch], HUAGAI[yearBranch]),
     '華蓋',
     '中',
-    '主聰明孤傲、適合藝術宗教、喜獨處研究'
+    '主聰明孤傲、適合藝術宗教、喜獨處研究',
   );
 
   // 6. 將星（以日支或年支查）
@@ -2035,23 +1989,18 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(JIANGXING[dayBranch], JIANGXING[yearBranch]),
     '將星',
     '吉',
-    '主領導能力強、有權威、適合管理職位'
+    '主領導能力強、有權威、適合管理職位',
   );
 
   // 7. 祿神（以日干查）
-  addShenSha(
-    findBranchPositions(LUSHEN[dayStem]),
-    '祿神',
-    '吉',
-    '主衣食無憂、財祿豐厚、福氣綿長'
-  );
+  addShenSha(findBranchPositions(LUSHEN[dayStem]), '祿神', '吉', '主衣食無憂、財祿豐厚、福氣綿長');
 
   // 8. 羊刃（以日干查，陽干才有）
   addShenSha(
     findBranchPositions(YANGREN[dayStem]),
     '羊刃',
     '凶',
-    '主性格剛烈、易有血光之災、須防意外傷害'
+    '主性格剛烈、易有血光之災、須防意外傷害',
   );
 
   // 9. 天德貴人（以月支查，看四柱天干和地支）
@@ -2068,23 +2017,18 @@ export function calculateBaZiShenSha(
     findStemPositions(YUEDE[monthBranch]),
     '月德貴人',
     '吉',
-    '主品德高尚、處事平順、有福德庇佑'
+    '主品德高尚、處事平順、有福德庇佑',
   );
 
   // 11. 金輿（以日干查）
-  addShenSha(
-    findBranchPositions(JINYU[dayStem]),
-    '金輿',
-    '吉',
-    '主出行平安、有車馬之福、利於交通'
-  );
+  addShenSha(findBranchPositions(JINYU[dayStem]), '金輿', '吉', '主出行平安、有車馬之福、利於交通');
 
   // 12. 劫煞（以日支或年支查）
   addShenSha(
     findBranchPositionsDual(JIESHA[dayBranch], JIESHA[yearBranch]),
     '劫煞',
     '凶',
-    '主易有劫難、須防小人暗害、謹慎理財'
+    '主易有劫難、須防小人暗害、謹慎理財',
   );
 
   // 13. 亡神（以日支或年支查）
@@ -2092,7 +2036,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(WANGSHEN[dayBranch], WANGSHEN[yearBranch]),
     '亡神',
     '凶',
-    '主心神不寧、易有是非口舌、須防暗耗'
+    '主心神不寧、易有是非口舌、須防暗耗',
   );
 
   // 14. 孤辰（以年支查，排除年柱）
@@ -2100,7 +2044,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsExclude(GUCHEN[yearBranch], '年柱'),
     '孤辰',
     '凶',
-    '主孤獨寂寞、男命克妻、宜晚婚'
+    '主孤獨寂寞、男命克妻、宜晚婚',
   );
 
   // 15. 寡宿（以年支查，排除年柱）
@@ -2108,7 +2052,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsExclude(GUASU[yearBranch], '年柱'),
     '寡宿',
     '凶',
-    '主孤獨寂寞、女命克夫、宜晚婚'
+    '主孤獨寂寞、女命克夫、宜晚婚',
   );
 
   // 16. 天廚貴人（以日干查詢，查所有地支）
@@ -2116,7 +2060,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANCHU[dayStem]),
     '天廚貴人',
     '吉',
-    '主食祿豐厚、衣食無缺、生活富足'
+    '主食祿豐厚、衣食無缺、生活富足',
   );
 
   // 17. 福星貴人（以日干查）
@@ -2124,7 +2068,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(FUXING[dayStem]),
     '福星貴人',
     '吉',
-    '主福氣臨門、一生平安、遇事有救'
+    '主福氣臨門、一生平安、遇事有救',
   );
 
   // 18. 國印貴人（以日干查）
@@ -2132,24 +2076,14 @@ export function calculateBaZiShenSha(
     findBranchPositions(GUOYIN[dayStem]),
     '國印貴人',
     '吉',
-    '主掌印信權柄、適合公職、有官運'
+    '主掌印信權柄、適合公職、有官運',
   );
 
   // 19. 學堂（以日干查）
-  addShenSha(
-    findBranchPositions(XUETANG[dayStem]),
-    '學堂',
-    '吉',
-    '主聰明好學、學業有成、文采出眾'
-  );
+  addShenSha(findBranchPositions(XUETANG[dayStem]), '學堂', '吉', '主聰明好學、學業有成、文采出眾');
 
   // 20. 詞館（以日干查）
-  addShenSha(
-    findBranchPositions(CIGUAN[dayStem]),
-    '詞館',
-    '吉',
-    '主文采斐然、能言善辯、利於文職'
-  );
+  addShenSha(findBranchPositions(CIGUAN[dayStem]), '詞館', '吉', '主文采斐然、能言善辯、利於文職');
 
   // 21. 魁罡（以日柱干支組合查）
   const dayPillarStr = dayStem + dayBranch;
@@ -2165,7 +2099,7 @@ export function calculateBaZiShenSha(
       [...new Set([...tianluoPos, ...diwangPos])],
       '天羅地網',
       '凶',
-      '主易遇困阻、諸事不順、須防官非訴訟'
+      '主易遇困阻、諸事不順、須防官非訴訟',
     );
   }
 
@@ -2174,7 +2108,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(ZAISHA[dayBranch], ZAISHA[yearBranch]),
     '災煞',
     '凶',
-    '主災禍臨身、須防水火之災、謹慎行事'
+    '主災禍臨身、須防水火之災、謹慎行事',
   );
 
   // 24. 天煞（以日支或年支查）
@@ -2182,7 +2116,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(TIANSHA[dayBranch], TIANSHA[yearBranch]),
     '天煞',
     '凶',
-    '主意外災禍、須防飛來橫禍、宜謹慎'
+    '主意外災禍、須防飛來橫禍、宜謹慎',
   );
 
   // 25. 地煞（以日支或年支查）
@@ -2190,7 +2124,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsDual(DISHA[dayBranch], DISHA[yearBranch]),
     '地煞',
     '凶',
-    '主地面災害、須防跌傷摔傷、出行謹慎'
+    '主地面災害、須防跌傷摔傷、出行謹慎',
   );
 
   // 26. 紅艷煞（以日干查）
@@ -2198,7 +2132,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(HONGYAN[dayStem]),
     '紅艷煞',
     '中',
-    '主風流多情、異性緣佳、但須防感情糾葛'
+    '主風流多情、異性緣佳、但須防感情糾葛',
   );
 
   // 27. 流霞煞（以日干查）
@@ -2206,7 +2140,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(LIUXIA[dayStem]),
     '流霞煞',
     '凶',
-    '主血光之災、女命須防難產、男命防意外'
+    '主血光之災、女命須防難產、男命防意外',
   );
 
   // 28. 血刃（以日干查）
@@ -2214,7 +2148,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(XUEREN[dayStem]),
     '血刃',
     '凶',
-    '主血光之災、須防刀傷手術、謹慎行事'
+    '主血光之災、須防刀傷手術、謹慎行事',
   );
 
   // 29. 天醫（以月支查）
@@ -2222,7 +2156,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANYI_DOCTOR[monthBranch]),
     '天醫',
     '吉',
-    '主適合醫療行業、身體康健、逢病可癒'
+    '主適合醫療行業、身體康健、逢病可癒',
   );
 
   // 30. 太極貴人（以日干查）
@@ -2230,7 +2164,7 @@ export function calculateBaZiShenSha(
     findBranchPositionsMultiple(TAIJI[dayStem]),
     '太極貴人',
     '吉',
-    '主近貴得福、智慧超群、適合玄學研究'
+    '主近貴得福、智慧超群、適合玄學研究',
   );
 
   // 31. 三奇貴人
@@ -2241,14 +2175,9 @@ export function calculateBaZiShenSha(
   const pillarNames = ['年柱', '月柱', '日柱', '時柱'];
 
   // 檢查三奇的輔助函數
-  const findSanqiPositions = (
-    order: string[]
-  ): { found: boolean; positions: string[] } => {
+  const findSanqiPositions = (order: string[]): { found: boolean; positions: string[] } => {
     // 防禦性檢查：確保陣列長度一致且足夠
-    if (
-      allStemValues.length !== pillarNames.length ||
-      allStemValues.length < 3
-    ) {
+    if (allStemValues.length !== pillarNames.length || allStemValues.length < 3) {
       console.warn('神煞計算警告：三奇檢查時陣列長度不一致或不足');
       return { found: false, positions: [] };
     }
@@ -2306,7 +2235,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANXI[yearBranch]),
     '天喜',
     '吉',
-    '主喜事臨門、婚姻美滿、添丁進財'
+    '主喜事臨門、婚姻美滿、添丁進財',
   );
 
   // 33. 紅鸞（以年支查）
@@ -2314,7 +2243,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(HONGLUAN[yearBranch]),
     '紅鸞',
     '吉',
-    '主姻緣和合、喜事連連、利於婚嫁'
+    '主姻緣和合、喜事連連、利於婚嫁',
   );
 
   // 34. 天赦（特定日柱與月支組合）
@@ -2344,7 +2273,7 @@ export function calculateBaZiShenSha(
     findStemPositions(YUEDE_HE[monthBranch]),
     '月德合',
     '吉',
-    '主品德高尚、處事平順、為月德之合神'
+    '主品德高尚、處事平順、為月德之合神',
   );
 
   // 38. 天德合（以月支查，看四柱天干）
@@ -2354,7 +2283,7 @@ export function calculateBaZiShenSha(
       findStemPositions(tiandeHeTarget),
       '天德合',
       '吉',
-      '主逢凶化吉、貴人相助、為天德之合神'
+      '主逢凶化吉、貴人相助、為天德之合神',
     );
   }
 
@@ -2365,12 +2294,7 @@ export function calculateBaZiShenSha(
 
   // 40. 八專日（特定日柱組合）
   if (BAZHUAN.includes(dayPillarStr)) {
-    addShenSha(
-      ['日柱'],
-      '八專日',
-      '中',
-      '主專一之氣、性格執著、感情專注但須防固執'
-    );
+    addShenSha(['日柱'], '八專日', '中', '主專一之氣、性格執著、感情專注但須防固執');
   }
 
   // 41. 弔客（以年支查）
@@ -2378,7 +2302,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(DIAOKE[yearBranch]),
     '弔客',
     '凶',
-    '主喪服之事、須防親友有難、宜謹慎行事'
+    '主喪服之事、須防親友有難、宜謹慎行事',
   );
 
   // 42. 天狗（以年支查）
@@ -2386,7 +2310,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANGOU[yearBranch]),
     '天狗',
     '凶',
-    '主是非口舌、易有意外、須防血光之災'
+    '主是非口舌、易有意外、須防血光之災',
   );
 
   // 43. 截空/空亡（以日柱所在旬查）
@@ -2400,12 +2324,7 @@ export function calculateBaZiShenSha(
           kongwangPositions.push(position);
         }
       });
-      addShenSha(
-        kongwangPositions,
-        '截空',
-        '凶',
-        '主空虛不實、事多阻滯、但亦主超脫世俗'
-      );
+      addShenSha(kongwangPositions, '截空', '凶', '主空虛不實、事多阻滯、但亦主超脫世俗');
     }
   }
 
@@ -2414,7 +2333,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(MUYU[dayStem]),
     '沐浴',
     '中',
-    '主風流多情、桃花旺盛、須防感情糾紛'
+    '主風流多情、桃花旺盛、須防感情糾紛',
   );
 
   // 45. 月破（以月支查對沖）
@@ -2465,7 +2384,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(YUTANG[dayStem]),
     '玉堂貴人',
     '吉',
-    '主福祿雙全、名利雙收、有貴人提攜'
+    '主福祿雙全、名利雙收、有貴人提攜',
   );
 
   // 49. 文曲貴人（以日干查）
@@ -2473,7 +2392,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(WENQU[dayStem]),
     '文曲貴人',
     '吉',
-    '主文采出眾、才思敏捷、利於科舉考試'
+    '主文采出眾、才思敏捷、利於科舉考試',
   );
 
   // 50. 建祿（祿神在月柱）
@@ -2506,9 +2425,7 @@ export function calculateBaZiShenSha(
 
   // 54. 大耗（歲破後一位）
   const dahaoPos = findBranchPositions(
-    VALID_BRANCHES[
-      (VALID_BRANCHES.indexOf(suipoTarget) + 1) % VALID_BRANCHES.length
-    ]
+    VALID_BRANCHES[(VALID_BRANCHES.indexOf(suipoTarget) + 1) % VALID_BRANCHES.length],
   );
   if (dahaoPos.length > 0) {
     addShenSha(dahaoPos, '大耗', '凶', '主財物耗損、破財敗業、須防盜竊');
@@ -2516,9 +2433,7 @@ export function calculateBaZiShenSha(
 
   // 55. 小耗（歲破前一位）
   const xiaohaoPos = findBranchPositions(
-    VALID_BRANCHES[
-      (VALID_BRANCHES.indexOf(suipoTarget) + 11) % VALID_BRANCHES.length
-    ]
+    VALID_BRANCHES[(VALID_BRANCHES.indexOf(suipoTarget) + 11) % VALID_BRANCHES.length],
   );
   if (xiaohaoPos.length > 0) {
     addShenSha(xiaohaoPos, '小耗', '凶', '主小破財、暗中耗損、宜節儉');
@@ -2529,23 +2444,18 @@ export function calculateBaZiShenSha(
     findBranchPositions(SANGMEN[yearBranch]),
     '喪門',
     '凶',
-    '主喪服之事、須防孝服、家宅不寧'
+    '主喪服之事、須防孝服、家宅不寧',
   );
 
   // 57. 披麻（以年支查）
-  addShenSha(
-    findBranchPositions(PIMA[yearBranch]),
-    '披麻',
-    '凶',
-    '主麻煩纏身、須防孝服、憂患多見'
-  );
+  addShenSha(findBranchPositions(PIMA[yearBranch]), '披麻', '凶', '主麻煩纏身、須防孝服、憂患多見');
 
   // 58. 白虎（以年支查）
   addShenSha(
     findBranchPositions(BAIHU[yearBranch]),
     '白虎',
     '凶',
-    '主血光意外、須防刀傷車禍、宜謹慎行事'
+    '主血光意外、須防刀傷車禍、宜謹慎行事',
   );
 
   // 59. 官符（以年支查）
@@ -2553,7 +2463,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(GUANFU[yearBranch]),
     '官符',
     '凶',
-    '主官非訴訟、須防口舌是非、避免爭執'
+    '主官非訴訟、須防口舌是非、避免爭執',
   );
 
   // 60. 五鬼（以年支查）
@@ -2561,7 +2471,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(WUGUI[yearBranch]),
     '五鬼',
     '凶',
-    '主小人暗害、是非口舌、須防陰謀詭計'
+    '主小人暗害、是非口舌、須防陰謀詭計',
   );
 
   // 61. 死符（以年支查）
@@ -2569,7 +2479,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(SIFU[yearBranch]),
     '死符',
     '凶',
-    '主疾病纏身、健康不佳、須注意保養'
+    '主疾病纏身、健康不佳、須注意保養',
   );
 
   // 62. 龍德（以月支查）
@@ -2577,7 +2487,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(LONGDE[monthBranch]),
     '龍德',
     '吉',
-    '主逢凶化吉、龍德庇佑、遇難呈祥'
+    '主逢凶化吉、龍德庇佑、遇難呈祥',
   );
 
   // 63. 孤鸞煞（特定日柱）
@@ -2618,9 +2528,7 @@ export function calculateBaZiShenSha(
 
   // 67. 三刑
   // 檢查寅巳申三刑
-  const yinSiShenCount = allBranches.filter(({ branch }) =>
-    SANXING.寅巳申.includes(branch)
-  ).length;
+  const yinSiShenCount = allBranches.filter(({ branch }) => SANXING.寅巳申.includes(branch)).length;
   if (yinSiShenCount >= 3) {
     const positions = allBranches
       .filter(({ branch }) => SANXING.寅巳申.includes(branch))
@@ -2629,9 +2537,7 @@ export function calculateBaZiShenSha(
   }
 
   // 檢查丑戌未三刑
-  const chouXuWeiCount = allBranches.filter(({ branch }) =>
-    SANXING.丑戌未.includes(branch)
-  ).length;
+  const chouXuWeiCount = allBranches.filter(({ branch }) => SANXING.丑戌未.includes(branch)).length;
   if (chouXuWeiCount >= 3) {
     const positions = allBranches
       .filter(({ branch }) => SANXING.丑戌未.includes(branch))
@@ -2688,7 +2594,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(GUANSUO[yearBranch]),
     '貫索',
     '凶',
-    '主牢獄之災、官非纏身、須防訴訟'
+    '主牢獄之災、官非纏身、須防訴訟',
   );
 
   // 71. 飛廉（以年支查）
@@ -2696,7 +2602,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(FEILIAN[yearBranch]),
     '飛廉',
     '凶',
-    '主奔波勞碌、東奔西走、難得安寧'
+    '主奔波勞碌、東奔西走、難得安寧',
   );
 
   // 72. 羅睺（以年支查）
@@ -2704,23 +2610,18 @@ export function calculateBaZiShenSha(
     findBranchPositions(LUOHOU[yearBranch]),
     '羅睺',
     '凶',
-    '主陰謀詭計、暗中破害、須防小人'
+    '主陰謀詭計、暗中破害、須防小人',
   );
 
   // 73. 計都（以年支查）
-  addShenSha(
-    findBranchPositions(JIDU[yearBranch]),
-    '計都',
-    '凶',
-    '主計謀多端、心機深沉、須防陰謀'
-  );
+  addShenSha(findBranchPositions(JIDU[yearBranch]), '計都', '凶', '主計謀多端、心機深沉、須防陰謀');
 
   // 74. 天哭（以年支查）
   addShenSha(
     findBranchPositions(TIANKU[yearBranch]),
     '天哭',
     '凶',
-    '主悲傷哭泣、憂鬱多愁、須防憂患'
+    '主悲傷哭泣、憂鬱多愁、須防憂患',
   );
 
   // 75. 天虛（以年支查）
@@ -2728,7 +2629,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANXU[yearBranch]),
     '天虛',
     '凶',
-    '主虛耗不實、事多落空、難有實效'
+    '主虛耗不實、事多落空、難有實效',
   );
 
   // 76. 紫微（以年支查）
@@ -2736,7 +2637,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(ZIWEI[yearBranch]),
     '紫微',
     '吉',
-    '主尊貴顯赫、權威在握、利於仕途'
+    '主尊貴顯赫、權威在握、利於仕途',
   );
 
   // 77. 鳳閣（以月支查）
@@ -2744,7 +2645,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(FENGGE[monthBranch]),
     '鳳閣',
     '吉',
-    '主文采風流、氣質優雅、利於文職'
+    '主文采風流、氣質優雅、利於文職',
   );
 
   // 78. 月將（以月支查）
@@ -2752,7 +2653,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(YUEJIANG[monthBranch]),
     '月將',
     '吉',
-    '主領導統御、權威在握、利於管理'
+    '主領導統御、權威在握、利於管理',
   );
 
   // 79. 豹尾（歲破後兩位）
@@ -2760,7 +2661,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(BAOWEI[yearBranch]),
     '豹尾',
     '凶',
-    '主凶惡暴戾、易有血光、須防意外'
+    '主凶惡暴戾、易有血光、須防意外',
   );
 
   // 80. 黃幡（以年支查）
@@ -2768,7 +2669,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(HUANGFAN[yearBranch]),
     '黃幡',
     '凶',
-    '主喪服之事、須防孝服、家宅不安'
+    '主喪服之事、須防孝服、家宅不安',
   );
 
   // 81. 飛刃（羊刃對沖）
@@ -2780,15 +2681,14 @@ export function calculateBaZiShenSha(
         findBranchPositions(feirenTarget),
         '飛刃',
         '凶',
-        '主血光意外、須防刀傷手術、宜謹慎'
+        '主血光意外、須防刀傷手術、宜謹慎',
       );
     }
   }
 
   // 82. 伏吟（同柱重複）
   const fuyinPositions: string[] = [];
-  const branchCounts: Record<string, { count: number; positions: string[] }> =
-    {};
+  const branchCounts: Record<string, { count: number; positions: string[] }> = {};
   allBranches.forEach(({ branch, position }) => {
     if (!branchCounts[branch]) {
       branchCounts[branch] = { count: 0, positions: [] };
@@ -2802,12 +2702,7 @@ export function calculateBaZiShenSha(
     }
   });
   if (fuyinPositions.length > 0) {
-    addShenSha(
-      [...new Set(fuyinPositions)],
-      '伏吟',
-      '凶',
-      '主重複不順、事多反覆、難有進展'
-    );
+    addShenSha([...new Set(fuyinPositions)], '伏吟', '凶', '主重複不順、事多反覆、難有進展');
   }
 
   // 83. 反吟（天克地沖）
@@ -2823,12 +2718,7 @@ export function calculateBaZiShenSha(
     }
   }
   if (fanyinPositions.length > 0) {
-    addShenSha(
-      [...new Set(fanyinPositions)],
-      '反吟',
-      '凶',
-      '主變動不安、事多反覆、宜靜不宜動'
-    );
+    addShenSha([...new Set(fanyinPositions)], '反吟', '凶', '主變動不安、事多反覆、宜靜不宜動');
   }
 
   // 84. 鐵掃帚（以月支查，需要性別資訊）
@@ -2838,7 +2728,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIESAZHOU_MALE[monthBranch]),
     '鐵掃帚',
     '凶',
-    '主破財敗業、錢財難聚、宜節儉'
+    '主破財敗業、錢財難聚、宜節儉',
   );
 
   // 85. 截路空亡（四大空亡之一）
@@ -2868,7 +2758,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(LANGAN[yearBranch]),
     '闌干',
     '凶',
-    '主阻隔不通、事多障礙、難有突破'
+    '主阻隔不通、事多障礙、難有突破',
   );
 
   // 88. 暴敗（特定日柱）
@@ -2881,7 +2771,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(FUCHEN[yearBranch]),
     '浮沉',
     '凶',
-    '主浮沉不定、事業起伏、難有穩定'
+    '主浮沉不定、事業起伏、難有穩定',
   );
 
   // 90. 指背（以年支查）
@@ -2889,7 +2779,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(ZHIBEI[yearBranch]),
     '指背',
     '凶',
-    '主背後是非、易遭誹謗、須防小人'
+    '主背後是非、易遭誹謗、須防小人',
   );
 
   // 91. 捲舌（以年支查）
@@ -2897,7 +2787,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(JUANSHE[yearBranch]),
     '捲舌',
     '凶',
-    '主口舌是非、言語不慎、易惹爭端'
+    '主口舌是非、言語不慎、易惹爭端',
   );
 
   // 92. 伏屍（以年支查）
@@ -2905,7 +2795,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(FUSHI[yearBranch]),
     '伏屍',
     '凶',
-    '主疾病纏身、健康不佳、須注意保養'
+    '主疾病纏身、健康不佳、須注意保養',
   );
 
   // 93. 吞陷煞（以日干查）
@@ -2913,7 +2803,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TUNXIAN[dayStem]),
     '吞陷煞',
     '凶',
-    '主陷入困境、難以自拔、須謹慎行事'
+    '主陷入困境、難以自拔、須謹慎行事',
   );
 
   // 94. 破碎煞（以年支查）
@@ -2921,7 +2811,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(POSUI[yearBranch]),
     '破碎煞',
     '凶',
-    '主破財損物、器物易損、宜小心保管'
+    '主破財損物、器物易損、宜小心保管',
   );
 
   // 95. 往亡（以日支查）
@@ -2929,7 +2819,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(WANGWANG[dayBranch]),
     '往亡',
     '凶',
-    '主出行不利、易有意外、宜減少遠行'
+    '主出行不利、易有意外、宜減少遠行',
   );
 
   // 96. 歸忌（以日支查）
@@ -2937,7 +2827,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(GUIJI[dayBranch]),
     '歸忌',
     '凶',
-    '主回歸不利、返程多阻、宜慎重選擇'
+    '主回歸不利、返程多阻、宜慎重選擇',
   );
 
   // 97. 天火（以日干查）
@@ -2945,7 +2835,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(TIANHUO[dayStem]),
     '天火',
     '凶',
-    '主火災之患、須防火燭、注意用火安全'
+    '主火災之患、須防火燭、注意用火安全',
   );
 
   // 98. 劍鋒煞（以日干查）
@@ -2953,7 +2843,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(JIANFENG[dayStem]),
     '劍鋒煞',
     '凶',
-    '主刀劍之災、須防意外傷害、宜謹慎'
+    '主刀劍之災、須防意外傷害、宜謹慎',
   );
 
   // 99. 懸針煞（特定日柱）
@@ -2971,7 +2861,7 @@ export function calculateBaZiShenSha(
     findBranchPositions(LIUE[yearBranch]),
     '六厄',
     '凶',
-    '主災厄連連、困難重重、須謹慎應對'
+    '主災厄連連、困難重重、須謹慎應對',
   );
 
   // 102. 歲刑（以年支查）
@@ -3009,12 +2899,7 @@ export function calculateBaZiShenSha(
   // 106. 倒插桃花（年支為日支桃花）
   // 以日支的三合局確定桃花位，若年支為此桃花位，為倒插桃花
   if (taohuaBranchDay && DAOCHA_TAOHUA(yearBranch, taohuaBranchDay)) {
-    addShenSha(
-      ['年柱'],
-      '倒插桃花',
-      '中',
-      '主早年桃花、少年風流、宜注意感情'
-    );
+    addShenSha(['年柱'], '倒插桃花', '中', '主早年桃花、少年風流、宜注意感情');
   }
 
   // 107. 沐浴咸池（沐浴與桃花同柱）
@@ -3026,12 +2911,7 @@ export function calculateBaZiShenSha(
         muyuTaohuaPos.push(position);
       }
     });
-    addShenSha(
-      muyuTaohuaPos,
-      '沐浴咸池',
-      '中',
-      '主桃花旺盛、異性緣佳、須防感情糾紛'
-    );
+    addShenSha(muyuTaohuaPos, '沐浴咸池', '中', '主桃花旺盛、異性緣佳、須防感情糾紛');
   }
 
   // 108. 裸體桃花（沐浴在日支或時支）
@@ -3056,12 +2936,7 @@ export function calculateBaZiShenSha(
     }
   });
   if (gunlangPositions.length > 0) {
-    addShenSha(
-      gunlangPositions,
-      '滾浪桃花',
-      '中',
-      '主桃花奔波、四處留情、宜自律'
-    );
+    addShenSha(gunlangPositions, '滾浪桃花', '中', '主桃花奔波、四處留情、宜自律');
   }
 
   // 按吉凶排序：吉神在前，中性次之，凶神在後

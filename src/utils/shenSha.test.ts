@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { calculateBaZiShenSha, type BaZiShenSha } from './shenSha';
 import type { Pillar } from './baziHelper';
 
@@ -7,7 +7,7 @@ const createPillars = (
   year: { stem: string; branch: string },
   month: { stem: string; branch: string },
   day: { stem: string; branch: string },
-  hour: { stem: string; branch: string }
+  hour: { stem: string; branch: string },
 ): { year: Pillar; month: Pillar; day: Pillar; hour: Pillar } => ({
   year: { heavenlyStem: year.stem, earthlyBranch: year.branch },
   month: { heavenlyStem: month.stem, earthlyBranch: month.branch },
@@ -16,10 +16,8 @@ const createPillars = (
 });
 
 // 輔助函數：查找特定神煞
-const findShenSha = (
-  list: BaZiShenSha[],
-  name: string
-): BaZiShenSha | undefined => list.find((s) => s.name === name);
+const findShenSha = (list: BaZiShenSha[], name: string): BaZiShenSha | undefined =>
+  list.find((s) => s.name === name);
 
 describe('八字神煞計算測試', () => {
   describe('天乙貴人', () => {
@@ -28,14 +26,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '丑' }, // 年支丑
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianyi = findShenSha(result, '天乙貴人');
       expect(tianyi).toBeDefined();
       expect(tianyi?.type).toBe('吉');
@@ -47,14 +40,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '午' }, // 年支午
         { stem: '丙', branch: '寅' }, // 月支寅
         { stem: '辛', branch: '辰' }, // 日干辛
-        { stem: '庚', branch: '子' }
+        { stem: '庚', branch: '子' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianyi = findShenSha(result, '天乙貴人');
       expect(tianyi).toBeDefined();
       expect(tianyi?.positions).toContain('年柱');
@@ -68,14 +56,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '巳' }, // 年支巳
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const wenchang = findShenSha(result, '文昌貴人');
       expect(wenchang).toBeDefined();
       expect(wenchang?.type).toBe('吉');
@@ -88,14 +71,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '酉' }, // 年支酉
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見酉）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const taohua = findShenSha(result, '桃花');
       expect(taohua).toBeDefined();
       expect(taohua?.type).toBe('中');
@@ -108,14 +86,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '丑' },
         { stem: '丙', branch: '寅' }, // 月支寅（驛馬）
         { stem: '甲', branch: '子' }, // 日支子（申子辰見寅）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yima = findShenSha(result, '驛馬');
       expect(yima).toBeDefined();
       expect(yima?.type).toBe('中');
@@ -128,14 +101,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '卯' }, // 年支卯
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲（甲羊刃在卯）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yangren = findShenSha(result, '羊刃');
       expect(yangren).toBeDefined();
       expect(yangren?.type).toBe('凶');
@@ -146,14 +114,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '卯' },
         { stem: '丙', branch: '寅' },
         { stem: '乙', branch: '辰' }, // 日干乙（陰干無羊刃）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yangren = findShenSha(result, '羊刃');
       expect(yangren).toBeUndefined();
     });
@@ -165,14 +128,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '庚', branch: '辰' }, // 庚辰日柱
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const kuigang = findShenSha(result, '魁罡');
       expect(kuigang).toBeDefined();
       expect(kuigang?.type).toBe('中');
@@ -184,14 +142,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '戊', branch: '戌' }, // 戊戌日柱
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const kuigang = findShenSha(result, '魁罡');
       expect(kuigang).toBeDefined();
     });
@@ -201,14 +154,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '庚', branch: '午' }, // 庚午不是魁罡
-        { stem: '庚', branch: '子' }
+        { stem: '庚', branch: '子' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const kuigang = findShenSha(result, '魁罡');
       expect(kuigang).toBeUndefined();
     });
@@ -220,14 +168,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 天羅
         { stem: '丙', branch: '戌' }, // 地網
         { stem: '甲', branch: '子' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianluodiwang = findShenSha(result, '天羅地網');
       expect(tianluodiwang).toBeDefined();
       expect(tianluodiwang?.type).toBe('凶');
@@ -238,14 +181,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 只有天羅
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianluodiwang = findShenSha(result, '天羅地網');
       expect(tianluodiwang).toBeUndefined();
     });
@@ -257,14 +195,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 甲
         { stem: '戊', branch: '寅' }, // 戊
         { stem: '庚', branch: '辰' }, // 庚（甲戊庚順序）
-        { stem: '壬', branch: '午' }
+        { stem: '壬', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const sanqi = findShenSha(result, '天上三奇');
       expect(sanqi).toBeDefined();
       expect(sanqi?.type).toBe('吉');
@@ -276,14 +209,9 @@ describe('八字神煞計算測試', () => {
         { stem: '壬', branch: '子' }, // 不是甲
         { stem: '甲', branch: '寅' }, // 甲
         { stem: '戊', branch: '辰' }, // 戊
-        { stem: '庚', branch: '午' } // 庚（從月柱開始）
+        { stem: '庚', branch: '午' }, // 庚（從月柱開始）
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const sanqi = findShenSha(result, '天上三奇');
       expect(sanqi).toBeDefined();
       expect(sanqi?.positions).toEqual(['月柱', '日柱', '時柱']);
@@ -294,14 +222,9 @@ describe('八字神煞計算測試', () => {
         { stem: '乙', branch: '子' }, // 乙
         { stem: '丙', branch: '寅' }, // 丙
         { stem: '丁', branch: '辰' }, // 丁（乙丙丁順序）
-        { stem: '壬', branch: '午' }
+        { stem: '壬', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const sanqi = findShenSha(result, '地上三奇');
       expect(sanqi).toBeDefined();
     });
@@ -311,14 +234,9 @@ describe('八字神煞計算測試', () => {
         { stem: '戊', branch: '子' }, // 戊
         { stem: '甲', branch: '寅' }, // 甲（順序錯誤）
         { stem: '庚', branch: '辰' }, // 庚
-        { stem: '壬', branch: '午' }
+        { stem: '壬', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const sanqi = findShenSha(result, '天上三奇');
       expect(sanqi).toBeUndefined();
     });
@@ -330,14 +248,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '寅' },
         { stem: '丁', branch: '卯' },
         { stem: '丙', branch: '子' }, // 丙子日柱
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yinyang = findShenSha(result, '陰陽差錯');
       expect(yinyang).toBeDefined();
       expect(yinyang?.type).toBe('凶');
@@ -350,14 +263,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '寅' },
         { stem: '丁', branch: '卯' },
         { stem: '甲', branch: '辰' }, // 甲辰日柱
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const shie = findShenSha(result, '十惡大敗');
       expect(shie).toBeDefined();
       expect(shie?.type).toBe('凶');
@@ -370,22 +278,15 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '丑' }, // 天乙貴人（吉）
         { stem: '丙', branch: '酉' }, // 桃花（中，日支子見酉）
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '卯' } // 羊刃（凶，甲見卯）
+        { stem: '庚', branch: '卯' }, // 羊刃（凶，甲見卯）
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
 
       // 檢查排序
       let lastType: '吉' | '中' | '凶' = '吉';
       const typeOrder = { 吉: 0, 中: 1, 凶: 2 };
       for (const shensha of result) {
-        expect(typeOrder[shensha.type]).toBeGreaterThanOrEqual(
-          typeOrder[lastType]
-        );
+        expect(typeOrder[shensha.type]).toBeGreaterThanOrEqual(typeOrder[lastType]);
         lastType = shensha.type;
       }
     });
@@ -398,14 +299,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '亥' }, // 年支亥（孤辰見寅）
         { stem: '丙', branch: '寅' }, // 月支寅
         { stem: '甲', branch: '子' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const guchen = findShenSha(result, '孤辰');
       expect(guchen).toBeDefined();
       expect(guchen?.positions).not.toContain('年柱');
@@ -419,14 +315,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '戊', branch: '午' },
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       // 結果應該是數組
       expect(Array.isArray(result)).toBe(true);
       // 每個結果都應有必要屬性
@@ -446,14 +337,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '無效', branch: '午' }, // 無效天干
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       expect(result).toEqual([]);
     });
 
@@ -462,14 +348,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '無效' }, // 無效地支
         { stem: '戊', branch: '午' },
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       expect(result).toEqual([]);
     });
   });
@@ -480,14 +361,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 年支辰（華蓋）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見辰）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const huagai = findShenSha(result, '華蓋');
       expect(huagai).toBeDefined();
       expect(huagai?.type).toBe('中');
@@ -500,14 +376,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（將星）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見子）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const jiangxing = findShenSha(result, '將星');
       expect(jiangxing).toBeDefined();
       expect(jiangxing?.type).toBe('吉');
@@ -520,14 +391,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '丑' },
         { stem: '丙', branch: '寅' }, // 月支寅（甲祿在寅）
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const lushen = findShenSha(result, '祿神');
       expect(lushen).toBeDefined();
       expect(lushen?.type).toBe('吉');
@@ -540,14 +406,9 @@ describe('八字神煞計算測試', () => {
         { stem: '丁', branch: '丑' }, // 年干丁
         { stem: '丙', branch: '寅' }, // 月支寅（天德見丁）
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tiande = findShenSha(result, '天德貴人');
       expect(tiande).toBeDefined();
       expect(tiande?.type).toBe('吉');
@@ -560,14 +421,9 @@ describe('八字神煞計算測試', () => {
         { stem: '丙', branch: '丑' }, // 年干丙
         { stem: '甲', branch: '寅' }, // 月支寅（月德見丙）
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yuede = findShenSha(result, '月德貴人');
       expect(yuede).toBeDefined();
       expect(yuede?.type).toBe('吉');
@@ -580,14 +436,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 年支辰（甲金輿在辰）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const jinyu = findShenSha(result, '金輿');
       expect(jinyu).toBeDefined();
       expect(jinyu?.type).toBe('吉');
@@ -600,14 +451,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '巳' }, // 年支巳（劫煞）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見巳）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const jiesha = findShenSha(result, '劫煞');
       expect(jiesha).toBeDefined();
       expect(jiesha?.type).toBe('凶');
@@ -620,14 +466,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '亥' }, // 年支亥（亡神）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見亥）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const wangshen = findShenSha(result, '亡神');
       expect(wangshen).toBeDefined();
       expect(wangshen?.type).toBe('凶');
@@ -641,14 +482,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '亥' }, // 年支亥（寡宿見戌）
         { stem: '丙', branch: '戌' }, // 月支戌
         { stem: '甲', branch: '子' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const guasu = findShenSha(result, '寡宿');
       expect(guasu).toBeDefined();
       expect(guasu?.type).toBe('凶');
@@ -662,14 +498,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '巳' }, // 年支巳（甲天廚在巳）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianchu = findShenSha(result, '天廚貴人');
       expect(tianchu).toBeDefined();
       expect(tianchu?.type).toBe('吉');
@@ -681,14 +512,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '酉' }, // 月支酉（己天廚在酉）
         { stem: '己', branch: '辰' }, // 日干己
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianchu = findShenSha(result, '天廚貴人');
       expect(tianchu).toBeDefined();
       expect(tianchu?.type).toBe('吉');
@@ -700,14 +526,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲（天廚在巳）
-        { stem: '庚', branch: '午' } // 四柱都沒有巳
+        { stem: '庚', branch: '午' }, // 四柱都沒有巳
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianchu = findShenSha(result, '天廚貴人');
       expect(tianchu).toBeUndefined();
     });
@@ -719,14 +540,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '寅' }, // 年支寅（甲福星在寅）
         { stem: '丙', branch: '卯' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const fuxing = findShenSha(result, '福星貴人');
       expect(fuxing).toBeDefined();
       expect(fuxing?.type).toBe('吉');
@@ -739,14 +555,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '戌' }, // 年支戌（甲國印在戌）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const guoyin = findShenSha(result, '國印貴人');
       expect(guoyin).toBeDefined();
       expect(guoyin?.type).toBe('吉');
@@ -759,14 +570,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '亥' }, // 年支亥（甲學堂在亥）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const xuetang = findShenSha(result, '學堂');
       expect(xuetang).toBeDefined();
       expect(xuetang?.type).toBe('吉');
@@ -779,14 +585,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '寅' }, // 年支寅（甲詞館在寅）
         { stem: '丙', branch: '卯' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const ciguan = findShenSha(result, '詞館');
       expect(ciguan).toBeDefined();
       expect(ciguan?.type).toBe('吉');
@@ -799,14 +600,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '午' }, // 年支午（災煞）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見午）
-        { stem: '庚', branch: '卯' }
+        { stem: '庚', branch: '卯' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const zaisha = findShenSha(result, '災煞');
       expect(zaisha).toBeDefined();
       expect(zaisha?.type).toBe('凶');
@@ -819,14 +615,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '戌' }, // 年支戌（天煞）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見戌）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tiansha = findShenSha(result, '天煞');
       expect(tiansha).toBeDefined();
       expect(tiansha?.type).toBe('凶');
@@ -839,14 +630,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 年支辰（地煞）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日支子（申子辰見辰）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const disha = findShenSha(result, '地煞');
       expect(disha).toBeDefined();
       expect(disha?.type).toBe('凶');
@@ -859,14 +645,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '午' }, // 年支午（甲紅艷在午）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '卯' }
+        { stem: '庚', branch: '卯' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const hongyan = findShenSha(result, '紅艷煞');
       expect(hongyan).toBeDefined();
       expect(hongyan?.type).toBe('中');
@@ -879,14 +660,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '酉' }, // 年支酉（甲流霞在酉）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const liuxia = findShenSha(result, '流霞煞');
       expect(liuxia).toBeDefined();
       expect(liuxia?.type).toBe('凶');
@@ -899,14 +675,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '卯' }, // 年支卯（甲血刃在卯）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const xueren = findShenSha(result, '血刃');
       expect(xueren).toBeDefined();
       expect(xueren?.type).toBe('凶');
@@ -919,14 +690,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '亥' }, // 年支亥（子月天醫在亥）
         { stem: '丙', branch: '子' }, // 月支子
         { stem: '甲', branch: '丑' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianyi = findShenSha(result, '天醫');
       expect(tianyi).toBeDefined();
       expect(tianyi?.type).toBe('吉');
@@ -939,14 +705,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（甲太極在子午）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' } // 時支午
+        { stem: '庚', branch: '午' }, // 時支午
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const taiji = findShenSha(result, '太極貴人');
       expect(taiji).toBeDefined();
       expect(taiji?.type).toBe('吉');
@@ -959,14 +720,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '辰' }, // 年支辰
         { stem: '丙', branch: '戌' }, // 月支戌
         { stem: '戊', branch: '丑' }, // 日干戊，日支丑
-        { stem: '庚', branch: '未' } // 時支未
+        { stem: '庚', branch: '未' }, // 時支未
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const taiji = findShenSha(result, '太極貴人');
       expect(taiji).toBeDefined();
       expect(taiji?.positions.length).toBe(4); // 四個柱都匹配
@@ -979,14 +735,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（天喜見酉）
         { stem: '丙', branch: '酉' }, // 月支酉
         { stem: '甲', branch: '丑' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianxi = findShenSha(result, '天喜');
       expect(tianxi).toBeDefined();
       expect(tianxi?.type).toBe('吉');
@@ -999,14 +750,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（紅鸞見卯）
         { stem: '丙', branch: '卯' }, // 月支卯
         { stem: '甲', branch: '丑' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const hongluan = findShenSha(result, '紅鸞');
       expect(hongluan).toBeDefined();
       expect(hongluan?.type).toBe('吉');
@@ -1019,14 +765,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' }, // 月支寅（春季）
         { stem: '戊', branch: '寅' }, // 戊寅日柱
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianshe = findShenSha(result, '天赦');
       expect(tianshe).toBeDefined();
       expect(tianshe?.type).toBe('吉');
@@ -1037,14 +778,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '午' }, // 月支午（夏季）
         { stem: '甲', branch: '午' }, // 甲午日柱
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianshe = findShenSha(result, '天赦');
       expect(tianshe).toBeDefined();
     });
@@ -1054,14 +790,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' }, // 月支寅（春季）
         { stem: '甲', branch: '午' }, // 甲午日（春季應是戊寅日才是天赦）
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tianshe = findShenSha(result, '天赦');
       expect(tianshe).toBeUndefined();
     });
@@ -1073,14 +804,9 @@ describe('八字神煞計算測試', () => {
         { stem: '壬', branch: '子' }, // 壬
         { stem: '癸', branch: '寅' }, // 癸
         { stem: '辛', branch: '辰' }, // 辛（壬癸辛順序）
-        { stem: '甲', branch: '午' }
+        { stem: '甲', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const sanqi = findShenSha(result, '人中三奇');
       expect(sanqi).toBeDefined();
       expect(sanqi?.type).toBe('吉');
@@ -1094,14 +820,9 @@ describe('八字神煞計算測試', () => {
         { stem: '辛', branch: '丑' }, // 年干辛
         { stem: '甲', branch: '寅' }, // 月支寅（月德合見辛）
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yuedehe = findShenSha(result, '月德合');
       expect(yuedehe).toBeDefined();
       expect(yuedehe?.type).toBe('吉');
@@ -1114,14 +835,9 @@ describe('八字神煞計算測試', () => {
         { stem: '壬', branch: '丑' }, // 年干壬
         { stem: '甲', branch: '寅' }, // 月支寅（天德丁合壬）
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tiandehe = findShenSha(result, '天德合');
       expect(tiandehe).toBeDefined();
       expect(tiandehe?.type).toBe('吉');
@@ -1134,14 +850,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丁', branch: '卯' },
         { stem: '丙', branch: '午' }, // 丙午日柱
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const liuxiu = findShenSha(result, '六秀日');
       expect(liuxiu).toBeDefined();
       expect(liuxiu?.type).toBe('吉');
@@ -1152,14 +863,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丁', branch: '卯' },
         { stem: '癸', branch: '酉' }, // 癸酉日柱
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const liuxiu = findShenSha(result, '六秀日');
       expect(liuxiu).toBeDefined();
     });
@@ -1171,14 +877,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丁', branch: '卯' },
         { stem: '甲', branch: '寅' }, // 甲寅日柱
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const bazhuan = findShenSha(result, '八專日');
       expect(bazhuan).toBeDefined();
       expect(bazhuan?.type).toBe('中');
@@ -1189,14 +890,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '午' },
         { stem: '丁', branch: '卯' },
         { stem: '壬', branch: '子' }, // 壬子日柱
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const bazhuan = findShenSha(result, '八專日');
       expect(bazhuan).toBeDefined();
     });
@@ -1208,14 +904,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（弔客見戌）
         { stem: '丙', branch: '戌' }, // 月支戌
         { stem: '甲', branch: '丑' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const diaoke = findShenSha(result, '弔客');
       expect(diaoke).toBeDefined();
       expect(diaoke?.type).toBe('凶');
@@ -1228,14 +919,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（天狗見戌）
         { stem: '丙', branch: '戌' }, // 月支戌
         { stem: '甲', branch: '丑' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const tiangou = findShenSha(result, '天狗');
       expect(tiangou).toBeDefined();
       expect(tiangou?.type).toBe('凶');
@@ -1250,14 +936,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '戌' }, // 年支戌（空亡）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '子' }, // 甲子日柱（甲子旬）
-        { stem: '庚', branch: '亥' } // 時支亥（空亡）
+        { stem: '庚', branch: '亥' }, // 時支亥（空亡）
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const kongwang = findShenSha(result, '截空');
       expect(kongwang).toBeDefined();
       expect(kongwang?.type).toBe('凶');
@@ -1271,14 +952,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（空亡）
         { stem: '丙', branch: '丑' }, // 月支丑（空亡）
         { stem: '甲', branch: '寅' }, // 甲寅日柱（甲寅旬）
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const kongwang = findShenSha(result, '截空');
       expect(kongwang).toBeDefined();
       expect(kongwang?.positions).toContain('年柱');
@@ -1292,14 +968,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（甲沐浴在子）
         { stem: '丙', branch: '寅' },
         { stem: '甲', branch: '辰' }, // 日干甲
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const muyu = findShenSha(result, '沐浴');
       expect(muyu).toBeDefined();
       expect(muyu?.type).toBe('中');
@@ -1310,14 +981,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '午' }, // 年支午（庚沐浴在午）
         { stem: '丙', branch: '寅' },
         { stem: '庚', branch: '辰' }, // 日干庚
-        { stem: '壬', branch: '子' }
+        { stem: '壬', branch: '子' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const muyu = findShenSha(result, '沐浴');
       expect(muyu).toBeDefined();
     });
@@ -1329,14 +995,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '寅' },
         { stem: '丙', branch: '子' }, // 月支子
         { stem: '甲', branch: '午' }, // 日支午（子午對沖）
-        { stem: '庚', branch: '申' }
+        { stem: '庚', branch: '申' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yuepo = findShenSha(result, '月破');
       expect(yuepo).toBeDefined();
       expect(yuepo?.type).toBe('凶');
@@ -1348,14 +1009,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' },
         { stem: '丙', branch: '寅' }, // 月支寅
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '申' } // 時支申（寅申對沖）
+        { stem: '庚', branch: '申' }, // 時支申（寅申對沖）
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yuepo = findShenSha(result, '月破');
       expect(yuepo).toBeDefined();
       expect(yuepo?.positions).toContain('時柱');
@@ -1368,14 +1024,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（隔角見寅戌）
         { stem: '丙', branch: '寅' }, // 月支寅
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' }
+        { stem: '庚', branch: '午' },
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const gejiao = findShenSha(result, '隔角');
       expect(gejiao).toBeDefined();
       expect(gejiao?.type).toBe('凶');
@@ -1389,14 +1040,9 @@ describe('八字神煞計算測試', () => {
         { stem: '甲', branch: '子' }, // 年支子（元辰見未/午）
         { stem: '丙', branch: '未' }, // 月支未
         { stem: '甲', branch: '辰' },
-        { stem: '庚', branch: '午' } // 時支午
+        { stem: '庚', branch: '午' }, // 時支午
       );
-      const result = calculateBaZiShenSha(
-        pillars.year,
-        pillars.month,
-        pillars.day,
-        pillars.hour
-      );
+      const result = calculateBaZiShenSha(pillars.year, pillars.month, pillars.day, pillars.hour);
       const yuanchen = findShenSha(result, '元辰');
       expect(yuanchen).toBeDefined();
       expect(yuanchen?.type).toBe('凶');

@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project Overview
 
@@ -17,17 +17,21 @@ BaZi Calculator (八字排盤) is a comprehensive Chinese astrology web applicat
 
 ```bash
 npm run dev        # Start development server (http://localhost:5173)
-npm run build      # Type-check with tsc and build for production
-npm run lint       # Run ESLint
+npm run build      # Build for production (no type-check; see npm run check)
+npm run lint       # Lint with Oxlint (vp lint)
 npm run test       # Run tests in watch mode
-npm run test:run   # Run tests once
+npm run test:run   # Run tests once; runs in CI before build
 npm run preview    # Preview production build
+npm run check      # Format check + lint + type-check (vp check); runs in CI
 ```
 
 Run a single test file:
+
 ```bash
-npx vitest run src/utils/baziHelper.test.ts
+npx vp test run src/utils/baziHelper.test.ts
 ```
+
+Tooling is [Vite+](https://viteplus.dev) (`vite-plus`): dev/build/test/lint all go through the `vp` CLI. Lint and format config live in `vite.config.ts` (`lint` and `fmt` blocks); there is no ESLint or Prettier config. Test files import from `vite-plus/test`, not `vitest`.
 
 ## Architecture
 
@@ -56,7 +60,7 @@ npx vitest run src/utils/baziHelper.test.ts
 
 - **tyme4ts**: Core library for Chinese calendar and BaZi calculations
 - **luxon**: Timezone and DST handling for true solar time
-- UI: React 19, Tailwind CSS, Vite
+- UI: React 19, Tailwind CSS 4, Vite+ (Vite, Vitest, Oxlint)
 
 ### Data Structures
 
@@ -75,15 +79,18 @@ npx vitest run src/utils/baziHelper.test.ts
 ### Five Elements Calculation Rules
 
 **Day Master Strength (日主強弱)**:
+
 - Same-type (同類): Elements that support the Day Master (生我 + 比我)
 - Different-type (異類): Elements that drain the Day Master (我生 + 克我 + 我克)
 - Strong if same-type ≥ different-type; Weak if same-type < different-type
 
 **Favorable/Unfavorable Elements (喜神/忌神)**:
+
 - Day Master Strong → Favorable: draining elements; Unfavorable: supporting elements
 - Day Master Weak → Favorable: supporting elements; Unfavorable: draining elements
 
 **Five Elements Color Scheme**:
+
 - 金 (Metal): Slate/Silver
 - 木 (Wood): Green
 - 水 (Water): Blue
@@ -95,26 +102,32 @@ npx vitest run src/utils/baziHelper.test.ts
 **Ten Gods (十神)** represent the relationships between stems based on Five Elements interactions and yin/yang polarity:
 
 **Same Element**:
+
 - Same polarity → **比肩** (Siblings/Equals)
 - Different polarity → **劫財** (Robbery of Wealth)
 
 **Day Master Generates (我生)**:
+
 - Same polarity → **食神** (Eating God)
 - Different polarity → **傷官** (Hurting Officer)
 
 **Day Master Controls (我克)**:
+
 - Same polarity → **偏財** (Partial Wealth)
 - Different polarity → **正財** (Direct Wealth)
 
 **Controls Day Master (克我)**:
+
 - Same polarity → **七殺** (Seven Killings)
 - Different polarity → **正官** (Direct Officer)
 
 **Generates Day Master (生我)**:
+
 - Same polarity → **偏印** (Partial Seal)
 - Different polarity → **正印** (Direct Seal)
 
 **Ten Gods Display**:
+
 - Primary Stars (主星): Ten Gods for heavenly stems in year, month, and hour pillars
 - Secondary Stars (副星): Ten Gods for hidden stems (藏干) in all earthly branches
 - Day pillar has no Ten God as it represents the Day Master (日主) itself
@@ -151,14 +164,16 @@ src/
 
 ## Testing
 
-The project has comprehensive test coverage using Vitest:
+The project has comprehensive test coverage using Vitest (via Vite+):
 
 **Test Files**:
+
 - `baziHelper.test.ts`: Core BaZi calculation tests
 - `fiveElements.test.ts`: Five Elements and Ten Gods logic tests
 - `trueSolarTime.test.ts`: True solar time correction tests
 
 **Key Test Areas**:
+
 - Ten Gods calculation for all 10 types
 - Hidden stems extraction and Ten Gods mapping
 - Day Master strength calculation
@@ -166,10 +181,11 @@ The project has comprehensive test coverage using Vitest:
 - True solar time correction (longitude + DST)
 
 **Running Tests**:
+
 ```bash
 npm run test        # Watch mode
 npm run test:run    # Single run
-npx vitest run src/utils/baziHelper.test.ts  # Single file
+npx vp test run src/utils/baziHelper.test.ts  # Single file
 ```
 
 ## Implementation Notes

@@ -1,9 +1,5 @@
 import { SolarTime, EarthBranch } from 'tyme4ts';
-import {
-  calculateTrueSolarTime,
-  formatCorrectionInfo,
-  formatCorrectedTime,
-} from './trueSolarTime';
+import { calculateTrueSolarTime, formatCorrectionInfo, formatCorrectedTime } from './trueSolarTime';
 import type { City } from './cities';
 import { getDefaultCity } from './cities';
 import { convertToTraditional } from './chineseConverter';
@@ -15,10 +11,7 @@ import {
   type PillarTenGods,
   type TenGod,
 } from './fiveElements';
-import {
-  calculateBaZiShenSha,
-  type BaZiShenSha,
-} from './shenSha';
+import { calculateBaZiShenSha, type BaZiShenSha } from './shenSha';
 
 export interface BirthInfo {
   gender: 'male' | 'female';
@@ -80,14 +73,7 @@ export function calculateBaZi(birthInfo: BirthInfo): BaZiResult {
   const selectedCity = city || getDefaultCity();
 
   // 計算真太陽時（地方平太陽時）
-  const trueSolarTimeResult = calculateTrueSolarTime(
-    year,
-    month,
-    day,
-    hour,
-    minute,
-    selectedCity
-  );
+  const trueSolarTimeResult = calculateTrueSolarTime(year, month, day, hour, minute, selectedCity);
 
   // 使用校正後的真太陽時創建 SolarTime 對象
   const solarTime = SolarTime.fromYmdHms(
@@ -96,7 +82,7 @@ export function calculateBaZi(birthInfo: BirthInfo): BaZiResult {
     trueSolarTimeResult.day,
     trueSolarTimeResult.hour,
     trueSolarTimeResult.minute,
-    trueSolarTimeResult.second
+    trueSolarTimeResult.second,
   );
 
   // 獲取農曆日期
@@ -140,47 +126,32 @@ export function calculateBaZi(birthInfo: BirthInfo): BaZiResult {
   };
 
   // 計算五行分佈
-  const fiveElements = calculateFiveElements([
-    yearPillar,
-    monthPillar,
-    dayPillar,
-    hourPillar,
-  ]);
+  const fiveElements = calculateFiveElements([yearPillar, monthPillar, dayPillar, hourPillar]);
 
   // 計算四柱十神
-  const tenGods = calculatePillarTenGods([
-    yearPillar,
-    monthPillar,
-    dayPillar,
-    hourPillar,
-  ]);
+  const tenGods = calculatePillarTenGods([yearPillar, monthPillar, dayPillar, hourPillar]);
 
   // 計算藏干十神（使用日柱天干作為日主）
   const dayMasterStem = dayPillar.heavenlyStem;
   yearPillar.hiddenStemsWithTenGods = calculateHiddenStemsTenGods(
     yearPillar.hiddenStems,
-    dayMasterStem
+    dayMasterStem,
   );
   monthPillar.hiddenStemsWithTenGods = calculateHiddenStemsTenGods(
     monthPillar.hiddenStems,
-    dayMasterStem
+    dayMasterStem,
   );
   dayPillar.hiddenStemsWithTenGods = calculateHiddenStemsTenGods(
     dayPillar.hiddenStems,
-    dayMasterStem
+    dayMasterStem,
   );
   hourPillar.hiddenStemsWithTenGods = calculateHiddenStemsTenGods(
     hourPillar.hiddenStems,
-    dayMasterStem
+    dayMasterStem,
   );
 
   // 計算八字神煞
-  const shenSha = calculateBaZiShenSha(
-    yearPillar,
-    monthPillar,
-    dayPillar,
-    hourPillar
-  );
+  const shenSha = calculateBaZiShenSha(yearPillar, monthPillar, dayPillar, hourPillar);
 
   return {
     solarDate: solarTime.getSolarDay().toString(),
@@ -212,9 +183,7 @@ export function calculateBaZi(birthInfo: BirthInfo): BaZiResult {
 function getHiddenStems(earthlyBranch: EarthBranch): string[] {
   // 使用 tyme4ts 提供的藏干功能
   const hideHeavenStems = earthlyBranch.getHideHeavenStems();
-  return hideHeavenStems.map((hideHeavenStem) =>
-    hideHeavenStem.getHeavenStem().getName()
-  );
+  return hideHeavenStems.map((hideHeavenStem) => hideHeavenStem.getHeavenStem().getName());
 }
 
 /**
@@ -225,7 +194,7 @@ function getHiddenStems(earthlyBranch: EarthBranch): string[] {
  */
 function calculateHiddenStemsTenGods(
   hiddenStems: string[] | undefined,
-  dayMasterStem: string
+  dayMasterStem: string,
 ): HiddenStemWithTenGod[] {
   if (!hiddenStems || hiddenStems.length === 0) {
     return [];

@@ -1,17 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer base {
-  body {
-    @apply bg-ink-white text-ink-black font-serif antialiased;
-  }
-}
+/* 主題設定（取代 tailwind.config.js） */
+@theme {
+  --color-ink-white: #fdfbf7;
+  --color-ink-black: #333333;
+  --color-ink-red: #b91c1c;
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-in-out;
-  }
+  --font-serif: Georgia, 'Noto Serif SC', serif;
+
+  --animate-fade-in: fadeIn 0.6s ease-in-out;
 
   @keyframes fadeIn {
     from {
@@ -22,5 +19,35 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+/*
+  v3 相容樣式：Tailwind v4 改變了以下預設值，這裡保留 v3 的外觀
+  - 邊框預設顏色由 gray-200 改為 currentColor
+  - placeholder 預設顏色由 gray-400 改為文字顏色 50%
+  - 按鈕游標由 pointer 改為 default
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    @apply bg-ink-white text-ink-black font-serif antialiased;
   }
 }

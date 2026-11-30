@@ -83,7 +83,7 @@ function initFiveElementsCount(): FiveElementsCount {
  * @returns 五行統計結果
  */
 export function calculateFiveElements(
-  pillars: Array<{ heavenlyStem: string; earthlyBranch: string }>
+  pillars: Array<{ heavenlyStem: string; earthlyBranch: string }>,
 ): FiveElementsCount {
   const count = initFiveElementsCount();
 
@@ -231,7 +231,7 @@ export interface DayMasterStrength {
  */
 export function calculateDayMasterStrength(
   dayMasterElement: FiveElement,
-  fiveElements: FiveElementsCount
+  fiveElements: FiveElementsCount,
 ): DayMasterStrength {
   // 同類：生我者 + 比我者
   const generatesMe = ELEMENT_GENERATED_BY[dayMasterElement]; // 印（生我）
@@ -283,25 +283,25 @@ export interface FavorableElements {
  * 十神類型
  */
 export type TenGod =
-  | '比肩'  // 同五行同陰陽
-  | '劫財'  // 同五行異陰陽
-  | '食神'  // 我生，同陰陽
-  | '傷官'  // 我生，異陰陽
-  | '偏財'  // 我克，同陰陽
-  | '正財'  // 我克，異陰陽
-  | '七殺'  // 克我，同陰陽
-  | '正官'  // 克我，異陰陽
-  | '偏印'  // 生我，同陰陽
+  | '比肩' // 同五行同陰陽
+  | '劫財' // 同五行異陰陽
+  | '食神' // 我生，同陰陽
+  | '傷官' // 我生，異陰陽
+  | '偏財' // 我克，同陰陽
+  | '正財' // 我克，異陰陽
+  | '七殺' // 克我，同陰陽
+  | '正官' // 克我，異陰陽
+  | '偏印' // 生我，同陰陽
   | '正印'; // 生我，異陰陽
 
 /**
  * 四柱十神結果
  */
 export interface PillarTenGods {
-  year: TenGod | null;   // 年柱天干的十神
-  month: TenGod | null;  // 月柱天干的十神
-  day: null;             // 日柱天干為日主，無十神
-  hour: TenGod | null;   // 時柱天干的十神
+  year: TenGod | null; // 年柱天干的十神
+  month: TenGod | null; // 月柱天干的十神
+  day: null; // 日柱天干為日主，無十神
+  hour: TenGod | null; // 時柱天干的十神
 }
 
 /**
@@ -381,9 +381,7 @@ export function calculateTenGod(stem: string, dayMasterStem: string): TenGod | n
  * @param pillars 四柱數組 [年柱, 月柱, 日柱, 時柱]
  * @returns 四柱十神結果
  */
-export function calculatePillarTenGods(
-  pillars: Array<{ heavenlyStem: string }>
-): PillarTenGods {
+export function calculatePillarTenGods(pillars: Array<{ heavenlyStem: string }>): PillarTenGods {
   const dayMasterStem = pillars[2].heavenlyStem; // 日柱天干為日主
 
   return {
@@ -405,7 +403,7 @@ export function calculatePillarTenGods(
  */
 export function calculateFavorableElements(
   dayMasterElement: FiveElement,
-  strength: DayMasterStrength
+  strength: DayMasterStrength,
 ): FavorableElements {
   // 生我者 + 比我者（扶助日主）
   const supportElements: FiveElement[] = [

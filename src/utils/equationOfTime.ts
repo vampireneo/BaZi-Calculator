@@ -22,7 +22,7 @@ function calculateJulianDay(
   day: number,
   hour: number = 0,
   minute: number = 0,
-  second: number = 0
+  second: number = 0,
 ): number {
   // 如果月份是 1 或 2，將年份減 1，月份加 12
   if (month <= 2) {
@@ -35,9 +35,12 @@ function calculateJulianDay(
 
   const dayFraction = day + hour / 24 + minute / 1440 + second / 86400;
 
-  const JD = Math.floor(365.25 * (year + 4716)) +
-             Math.floor(30.6001 * (month + 1)) +
-             dayFraction + B - 1524.5;
+  const JD =
+    Math.floor(365.25 * (year + 4716)) +
+    Math.floor(30.6001 * (month + 1)) +
+    dayFraction +
+    B -
+    1524.5;
 
   return JD;
 }
@@ -51,11 +54,7 @@ function calculateJulianDay(
  * @param day 日期
  * @returns 均時差（分鐘）。負值表示真太陽時比平太陽時慢
  */
-export function calculateEquationOfTime(
-  year: number,
-  month: number,
-  day: number
-): number {
+export function calculateEquationOfTime(year: number, month: number, day: number): number {
   // 計算儒略日
   const JD = calculateJulianDay(year, month, day, 12, 0, 0); // 使用正午
 
@@ -64,7 +63,7 @@ export function calculateEquationOfTime(
 
   // 計算太陽的平近點角 (Mean Anomaly) - 單位：度
   const M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
-  const M_rad = M * Math.PI / 180;
+  const M_rad = (M * Math.PI) / 180;
 
   // 計算太陽的平黃經 (Mean Longitude) - 單位：度
   const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
@@ -77,7 +76,7 @@ export function calculateEquationOfTime(
 
   // 黃道傾角 (Obliquity of the Ecliptic) - 單位：度
   const epsilon = 23.439291 - 0.0130042 * T - 0.00000016 * T * T + 0.000000504 * T * T * T;
-  const epsilon_rad = epsilon * Math.PI / 180;
+  const epsilon_rad = (epsilon * Math.PI) / 180;
 
   // 計算均時差（使用簡化公式）
   // EoT = 4 * (L0 - 0.0057183 - α + Δψ * cos(ε))
@@ -87,13 +86,14 @@ export function calculateEquationOfTime(
   const y = Math.tan(epsilon_rad / 2) ** 2;
 
   // 均時差（分鐘）
-  const EoT = 4 * (
-    y * Math.sin(2 * L0_normalized * Math.PI / 180) -
-    2 * e * Math.sin(M_rad) +
-    4 * e * y * Math.sin(M_rad) * Math.cos(2 * L0_normalized * Math.PI / 180) -
-    0.5 * y * y * Math.sin(4 * L0_normalized * Math.PI / 180) -
-    1.25 * e * e * Math.sin(2 * M_rad)
-  ) * (180 / Math.PI);
+  const EoT =
+    4 *
+    (y * Math.sin((2 * L0_normalized * Math.PI) / 180) -
+      2 * e * Math.sin(M_rad) +
+      4 * e * y * Math.sin(M_rad) * Math.cos((2 * L0_normalized * Math.PI) / 180) -
+      0.5 * y * y * Math.sin((4 * L0_normalized * Math.PI) / 180) -
+      1.25 * e * e * Math.sin(2 * M_rad)) *
+    (180 / Math.PI);
 
   return EoT;
 }

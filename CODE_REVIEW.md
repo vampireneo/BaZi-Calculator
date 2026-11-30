@@ -21,6 +21,7 @@
 **位置**: `src/components/BaZiResult.tsx:23, 183`
 
 **問題**:
+
 ```typescript
 // 第 17-23 行：ShenShaModal 使用 SHENSHA_TYPE_COLORS
 const ShenShaModal: React.FC<{...}> = ({ shenSha, onClose }) => {
@@ -36,6 +37,7 @@ const SHENSHA_TYPE_COLORS = { ... };  // ⬅️ 在這裡才定義
 ```
 
 **影響**:
+
 - 運行時會拋出 `ReferenceError: Cannot access 'SHENSHA_TYPE_COLORS' before initialization`
 - 組件無法正常渲染
 
@@ -78,11 +80,13 @@ const ShenShaModal: React.FC<{...}> = ({ shenSha, onClose }) => {
 **位置**: `src/components/BaZiResult.tsx:17-75`
 
 **問題**:
+
 - 無法使用 `Escape` 鍵關閉彈窗
 - 缺少焦點管理 (focus trap)
 - 缺少 ARIA 屬性
 
 **建議**:
+
 ```typescript
 const ShenShaModal: React.FC<{...}> = ({ shenSha, onClose }) => {
   if (!shenSha) return null;
@@ -140,6 +144,7 @@ const ShenShaModal: React.FC<{...}> = ({ shenSha, onClose }) => {
 **位置**: `src/components/BaZiResult.tsx:185-192`
 
 **建議**:
+
 ```typescript
 <button
   key={index}
@@ -167,7 +172,7 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
   // ✅ 使用 useMemo 優化性能
   const shenShaByPillar = React.useMemo(
     () => groupShenShaByPillar(result.shenSha),
-    [result.shenSha]
+    [result.shenSha],
   );
 
   // ...
@@ -179,6 +184,7 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
 **位置**: `src/components/BaZiResult.tsx:186`
 
 **問題**:
+
 ```typescript
 {shenSha.map((s, index) => (
   <button
@@ -190,6 +196,7 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
 **影響**: 如果神煞列表順序變化，可能導致 React 渲染問題
 
 **建議**: 使用神煞名稱或組合鍵
+
 ```typescript
 {shenSha.map((s, index) => (
   <button
@@ -233,16 +240,18 @@ const ShenShaModal: React.FC<{...}> = ({ shenSha, onClose }) => {
 **位置**: `src/components/BaZiResult.tsx:90`
 
 **當前**:
+
 ```typescript
 if (position === '年柱' || position === '月柱' || position === '日柱' || position === '時柱') {
-  groups[position].push(s);  // TypeScript 可能報錯
+  groups[position].push(s); // TypeScript 可能報錯
 }
 ```
 
 **建議**: 使用型別斷言或型別守衛
+
 ```typescript
 const validPositions = ['年柱', '月柱', '日柱', '時柱'] as const;
-type ValidPosition = typeof validPositions[number];
+type ValidPosition = (typeof validPositions)[number];
 
 const isValidPosition = (pos: string): pos is ValidPosition => {
   return validPositions.includes(pos as ValidPosition);
@@ -332,14 +341,17 @@ describe('groupShenShaByPillar', () => {
 ## 🎯 修復優先級
 
 ### 高優先級 (必須修復)
+
 1. ⚠️ **#1: 修復 `SHENSHA_TYPE_COLORS` 引用順序錯誤**
 
 ### 中優先級 (強烈建議)
+
 2. 🔧 **#2a: 添加 Modal 的鍵盤支持和 ARIA 屬性**
 3. 🔧 **#3: 使用 `useMemo` 優化性能**
 4. 🔧 **#4: 改進 key 的使用**
 
 ### 低優先級 (可選)
+
 5. 💡 **#5: 使用 React Portal**
 6. 💡 **#6-8: 其他代碼質量改進**
 
@@ -347,14 +359,14 @@ describe('groupShenShaByPillar', () => {
 
 ## 📊 總體評價
 
-| 項目 | 評分 | 說明 |
-|------|------|------|
-| 功能完整性 | ⭐⭐⭐⭐⭐ | 完全實現需求 |
-| 代碼質量 | ⭐⭐⭐☆☆ | 有一個嚴重問題需修復 |
-| 可維護性 | ⭐⭐⭐⭐☆ | 代碼組織良好 |
-| 性能 | ⭐⭐⭐☆☆ | 可以優化 |
-| 可訪問性 | ⭐⭐☆☆☆ | 需要改進 |
-| 測試覆蓋 | ⭐⭐⭐⭐☆ | 現有測試通過，但缺少新功能測試 |
+| 項目       | 評分       | 說明                           |
+| ---------- | ---------- | ------------------------------ |
+| 功能完整性 | ⭐⭐⭐⭐⭐ | 完全實現需求                   |
+| 代碼質量   | ⭐⭐⭐☆☆   | 有一個嚴重問題需修復           |
+| 可維護性   | ⭐⭐⭐⭐☆  | 代碼組織良好                   |
+| 性能       | ⭐⭐⭐☆☆   | 可以優化                       |
+| 可訪問性   | ⭐⭐☆☆☆    | 需要改進                       |
+| 測試覆蓋   | ⭐⭐⭐⭐☆  | 現有測試通過，但缺少新功能測試 |
 
 **總體**: ⭐⭐⭐☆☆ (3.5/5)
 
@@ -371,6 +383,7 @@ describe('groupShenShaByPillar', () => {
 本次提交在功能實現上非常成功，UI/UX 設計良好。但是存在一個**關鍵的運行時錯誤**需要立即修復。修復變量引用順序問題後，建議再添加可訪問性改進，這將使該功能達到生產級別的質量標準。
 
 **建議操作**:
+
 1. 立即修復 `SHENSHA_TYPE_COLORS` 的定義位置
 2. 添加鍵盤支持和 ARIA 屬性
 3. 使用 `useMemo` 優化性能

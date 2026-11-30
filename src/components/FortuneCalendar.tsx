@@ -12,7 +12,10 @@ import {
 type DisplayMode = 'key' | 'full';
 
 const LEVEL_STYLES: Record<FortuneLevel, { badge: string; cell: string }> = {
-  吉: { badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', cell: 'bg-emerald-50 border-emerald-300' },
+  吉: {
+    badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    cell: 'bg-emerald-50 border-emerald-300',
+  },
   平: { badge: 'bg-gray-100 text-gray-600 border-gray-300', cell: 'bg-white border-gray-200' },
   凶: { badge: 'bg-red-100 text-red-800 border-red-300', cell: 'bg-red-50 border-red-300' },
 };
@@ -20,9 +23,12 @@ const LEVEL_STYLES: Record<FortuneLevel, { badge: string; cell: string }> = {
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 const BRANCH_MONTH_NAMES = ['寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑'];
 
-const LevelBadge: React.FC<{ level: FortuneLevel; size?: 'sm' | 'lg' }> = ({ level, size = 'sm' }) => (
+const LevelBadge: React.FC<{ level: FortuneLevel; size?: 'sm' | 'lg' }> = ({
+  level,
+  size = 'sm',
+}) => (
   <span
-    className={`inline-block border rounded font-bold ${LEVEL_STYLES[level].badge} ${
+    className={`inline-block border rounded-sm font-bold ${LEVEL_STYLES[level].badge} ${
       size === 'lg' ? 'text-2xl px-3 py-1' : 'text-xs px-1.5'
     }`}
   >
@@ -66,7 +72,10 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
   // 預設選中今日所屬流月
   const today = localIsoDate();
   const defaultMonth = fortune
-    ? Math.max(0, fortune.months.findIndex((m) => m.startDate <= today && today <= m.endDate))
+    ? Math.max(
+        0,
+        fortune.months.findIndex((m) => m.startDate <= today && today <= m.endDate),
+      )
     : 0;
   const activeMonthIndex = monthIndex ?? defaultMonth;
 
@@ -98,7 +107,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
           <select
             value={year}
             onChange={(e) => changeYear(parseInt(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-1"
+            className="border border-gray-300 rounded-sm px-2 py-1"
           >
             {yearOptions.map((y) => (
               <option key={y} value={y}>
@@ -107,7 +116,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
             ))}
           </select>
         </label>
-        <div className="flex rounded border border-gray-300 overflow-hidden text-sm">
+        <div className="flex rounded-sm border border-gray-300 overflow-hidden text-sm">
           {(
             [
               ['key', '重點（只顯吉凶）'],
@@ -163,7 +172,9 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
                 {m.rating.stem}
                 {m.rating.branch}
               </div>
-              <div className="text-xs text-gray-500">{m.startDate.slice(5).replace('-', '/')} 起</div>
+              <div className="text-xs text-gray-500">
+                {m.startDate.slice(5).replace('-', '/')} 起
+              </div>
               <div className="h-5 mt-1">{showLevel && <LevelBadge level={m.rating.level} />}</div>
             </button>
           );
@@ -178,7 +189,8 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
 
       {/* 流日 */}
       <h3 className="text-lg font-bold text-center mb-3 text-ink-black">
-        {BRANCH_MONTH_NAMES[activeMonthIndex]}月（{activeMonth.startDate} 至 {activeMonth.endDate}）逐日吉凶
+        {BRANCH_MONTH_NAMES[activeMonthIndex]}月（{activeMonth.startDate} 至 {activeMonth.endDate}
+        ）逐日吉凶
       </h3>
       <div className="grid grid-cols-7 gap-1 mb-4 text-center">
         {WEEKDAYS.map((w) => (
@@ -197,7 +209,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
               key={d.date}
               type="button"
               onClick={() => setSelectedDay(isSelected ? null : d)}
-              className={`border rounded p-1 min-h-14 flex flex-col items-center justify-start ${
+              className={`border rounded-sm p-1 min-h-14 flex flex-col items-center justify-start ${
                 showLevel ? LEVEL_STYLES[d.rating.level].cell : 'bg-white border-gray-200'
               } ${isSelected ? 'ring-2 ring-ink-black' : ''} ${d.date === today ? 'font-bold underline' : ''}`}
             >
@@ -217,12 +229,11 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
       </div>
 
       {/* 逐日提示 */}
-      {selectedDay && (
-        <DayTipPanel day={selectedDay} onClose={() => setSelectedDay(null)} />
-      )}
+      {selectedDay && <DayTipPanel day={selectedDay} onClose={() => setSelectedDay(null)} />}
 
       <p className="text-xs text-center text-gray-400 mt-6">
-        計法：干支五行屬喜神 +1、忌神 -1；與日柱六合／五合 +1、相沖 -1；總分 ≥2 為吉，≤-2 為凶。僅供參考。
+        計法：干支五行屬喜神 +1、忌神 -1；與日柱六合／五合 +1、相沖 -1；總分 ≥2 為吉，≤-2
+        為凶。僅供參考。
       </p>
     </div>
   );
@@ -240,7 +251,11 @@ const DayTipPanel: React.FC<{ day: FortuneDay; onClose: () => void }> = ({ day, 
           </span>
           <LevelBadge level={day.rating.level} />
         </div>
-        <button type="button" onClick={onClose} className="text-sm text-gray-500 hover:text-gray-800">
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-sm text-gray-500 hover:text-gray-800"
+        >
           關閉
         </button>
       </div>
