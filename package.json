@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "tsc -b && vp build",
+    "build": "vp build",
     "lint": "vp lint",
     "preview": "vp preview",
     "test": "vp test",
-    "test:run": "vp test run"
+    "test:run": "vp test run",
+    "check": "vp check"
   },
   "dependencies": {
     "luxon": "^3.7.2",

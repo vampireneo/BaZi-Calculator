@@ -17,12 +17,12 @@ BaZi Calculator (八字排盤) is a comprehensive Chinese astrology web applicat
 
 ```bash
 npm run dev        # Start development server (http://localhost:5173)
-npm run build      # Type-check with tsc and build for production
+npm run build      # Build for production (no type-check; see npm run check)
 npm run lint       # Lint with Oxlint (vp lint)
 npm run test       # Run tests in watch mode
 npm run test:run   # Run tests once
 npm run preview    # Preview production build
-npx vp check --no-fmt  # Lint + type-check together
+npm run check      # Format check + lint + type-check (vp check); runs in CI
 ```
 
 Run a single test file:
