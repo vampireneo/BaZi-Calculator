@@ -20,7 +20,7 @@ npm run dev        # Start development server (http://localhost:5173)
 npm run build      # Build for production (no type-check; see npm run check)
 npm run lint       # Lint with Oxlint (vp lint)
 npm run test       # Run tests in watch mode
-npm run test:run   # Run tests once
+npm run test:run   # Run tests once; runs in CI before build
 npm run preview    # Preview production build
 npm run check      # Format check + lint + type-check (vp check); runs in CI
 ```
