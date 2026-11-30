@@ -36,12 +36,8 @@ function App() {
       <div className="max-w-7xl mx-auto">
         {/* 標題 */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-bold text-ink-black mb-4">
-            八字排盤
-          </h1>
-          <p className="text-lg text-gray-600">
-            BaZi Calculator - 傳統命理推算工具
-          </p>
+          <h1 className="text-5xl md:text-6xl font-bold text-ink-black mb-4">八字排盤</h1>
+          <p className="text-lg text-gray-600">BaZi Calculator - 傳統命理推算工具</p>
           <div className="mt-4">
             <BasicsGuide />
           </div>

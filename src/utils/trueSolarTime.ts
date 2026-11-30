@@ -59,13 +59,13 @@ export function calculateTrueSolarTime(
   day: number,
   hour: number,
   minute: number,
-  city: City
+  city: City,
 ): TrueSolarTimeResult {
   // Step 1: 使用 Luxon 解析用戶輸入的當地時間
   // DateTime.fromObject 會自動處理該日期是否處於 DST
   const localTime = DateTime.fromObject(
     { year, month, day, hour, minute, second: 0 },
-    { zone: city.iana }
+    { zone: city.iana },
   );
 
   // 檢查是否處於日光節約時間
@@ -75,7 +75,7 @@ export function calculateTrueSolarTime(
   // offset 是總偏移量（包含標準時區偏移 + DST），需要計算 DST 部分
   const standardOffset = DateTime.fromObject(
     { year, month: 1, day: 1, hour: 12 }, // 使用一月來獲取標準時間偏移
-    { zone: city.iana }
+    { zone: city.iana },
   ).offset;
   const currentOffset = localTime.offset;
   const dstOffsetMinutes = currentOffset - standardOffset;
@@ -96,11 +96,7 @@ export function calculateTrueSolarTime(
 
   // Step 5: 計算均時差並得到真太陽時
   // 使用 UTC 日期來計算均時差（因為均時差是基於地球相對太陽的位置）
-  const equationOfTimeMinutes = calculateEquationOfTime(
-    utcTime.year,
-    utcTime.month,
-    utcTime.day
-  );
+  const equationOfTimeMinutes = calculateEquationOfTime(utcTime.year, utcTime.month, utcTime.day);
 
   // 真太陽時 = 本地時間 + 經度修正 + 均時差
   const trueSolarTime = localTime.plus({ minutes: longitudeOffsetMinutes + equationOfTimeMinutes });
@@ -128,17 +124,17 @@ export function calculateTrueSolarTime(
  * @returns 格式化的校正資訊字串
  */
 export function formatCorrectionInfo(result: TrueSolarTimeResult): string {
-  const dstInfo = result.isDST
-    ? `DST +${result.dstOffsetMinutes}分鐘`
-    : '非DST';
+  const dstInfo = result.isDST ? `DST +${result.dstOffsetMinutes}分鐘` : '非DST';
 
-  const longitudeInfo = result.longitudeOffsetMinutes >= 0
-    ? `經度 +${result.longitudeOffsetMinutes.toFixed(1)}分`
-    : `經度 ${result.longitudeOffsetMinutes.toFixed(1)}分`;
+  const longitudeInfo =
+    result.longitudeOffsetMinutes >= 0
+      ? `經度 +${result.longitudeOffsetMinutes.toFixed(1)}分`
+      : `經度 ${result.longitudeOffsetMinutes.toFixed(1)}分`;
 
-  const eotInfo = result.equationOfTimeMinutes >= 0
-    ? `均時差 +${result.equationOfTimeMinutes.toFixed(1)}分`
-    : `均時差 ${result.equationOfTimeMinutes.toFixed(1)}分`;
+  const eotInfo =
+    result.equationOfTimeMinutes >= 0
+      ? `均時差 +${result.equationOfTimeMinutes.toFixed(1)}分`
+      : `均時差 ${result.equationOfTimeMinutes.toFixed(1)}分`;
 
   return `${dstInfo} | ${longitudeInfo} | ${eotInfo}`;
 }

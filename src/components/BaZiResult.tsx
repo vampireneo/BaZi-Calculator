@@ -70,21 +70,14 @@ const ShenShaModal: React.FC<{
       >
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3
-              id="shensha-modal-title"
-              className={`text-2xl font-bold ${colors.text} mb-1`}
-            >
+            <h3 id="shensha-modal-title" className={`text-2xl font-bold ${colors.text} mb-1`}>
               {shenSha.name}
             </h3>
             <div className="flex items-center gap-2">
-              <span
-                className={`text-sm font-medium px-3 py-1 rounded-full ${colors.badge} border`}
-              >
+              <span className={`text-sm font-medium px-3 py-1 rounded-full ${colors.badge} border`}>
                 {shenSha.type === '吉' ? '吉神' : shenSha.type === '凶' ? '凶神' : '中性'}
               </span>
-              <span className="text-sm text-gray-600">
-                {shenSha.positions.join('、')}
-              </span>
+              <span className="text-sm text-gray-600">{shenSha.positions.join('、')}</span>
             </div>
           </div>
           <button
@@ -92,12 +85,7 @@ const ShenShaModal: React.FC<{
             className="text-gray-400 hover:text-gray-600 transition-colors"
             aria-label="關閉神煞詳情"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -107,9 +95,7 @@ const ShenShaModal: React.FC<{
             </svg>
           </button>
         </div>
-        <div className={`text-base ${colors.text} leading-relaxed`}>
-          {shenSha.description}
-        </div>
+        <div className={`text-base ${colors.text} leading-relaxed`}>{shenSha.description}</div>
       </div>
     </div>
   );
@@ -117,7 +103,7 @@ const ShenShaModal: React.FC<{
 
 // 輔助函數：將神煞按照柱位置分組
 const groupShenShaByPillar = (
-  shenSha: BaZiShenSha[]
+  shenSha: BaZiShenSha[],
 ): Record<'年柱' | '月柱' | '日柱' | '時柱', BaZiShenSha[]> => {
   const groups: Record<'年柱' | '月柱' | '日柱' | '時柱', BaZiShenSha[]> = {
     年柱: [],
@@ -128,7 +114,12 @@ const groupShenShaByPillar = (
 
   shenSha.forEach((s) => {
     s.positions.forEach((position) => {
-      if (position === '年柱' || position === '月柱' || position === '日柱' || position === '時柱') {
+      if (
+        position === '年柱' ||
+        position === '月柱' ||
+        position === '日柱' ||
+        position === '時柱'
+      ) {
         groups[position].push(s);
       }
     });
@@ -175,9 +166,7 @@ const PillarCard: React.FC<{
       <div className="mb-4">
         <div className="text-center">
           <div className="text-sm text-gray-500 mb-1">天干</div>
-          <div className="text-6xl font-bold text-ink-black">
-            {pillar.heavenlyStem}
-          </div>
+          <div className="text-6xl font-bold text-ink-black">{pillar.heavenlyStem}</div>
         </div>
       </div>
 
@@ -185,9 +174,7 @@ const PillarCard: React.FC<{
       <div>
         <div className="text-center">
           <div className="text-sm text-gray-500 mb-1">地支</div>
-          <div className="text-6xl font-bold text-ink-red">
-            {pillar.earthlyBranch}
-          </div>
+          <div className="text-6xl font-bold text-ink-red">{pillar.earthlyBranch}</div>
         </div>
       </div>
 
@@ -211,9 +198,7 @@ const PillarCard: React.FC<{
             <div className="flex flex-col gap-1">
               {pillar.hiddenStemsWithTenGods.map((hiddenStem, index) => (
                 <div key={index} className="flex items-center justify-center gap-2">
-                  <span className="text-sm font-medium text-gray-700">
-                    {hiddenStem.stem}
-                  </span>
+                  <span className="text-sm font-medium text-gray-700">{hiddenStem.stem}</span>
                   {hiddenStem.tenGod && (
                     <span className="text-xs bg-purple-50 text-purple-600 px-2 py-0.5 rounded-sm border border-purple-200">
                       {hiddenStem.tenGod}
@@ -301,8 +286,7 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
                 {dayMasterStrength.strengthLabel}
               </div>
               <div className="text-sm text-gray-500">
-                同類 {dayMasterStrength.sameTypeCount} / 異類{' '}
-                {dayMasterStrength.differentTypeCount}
+                同類 {dayMasterStrength.sameTypeCount} / 異類 {dayMasterStrength.differentTypeCount}
               </div>
             </div>
           </div>
@@ -328,9 +312,7 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
                     key={element}
                     className={`${ELEMENT_COLORS[element].bg} ${ELEMENT_COLORS[element].border} border-2 rounded-lg px-4 py-2`}
                   >
-                    <span
-                      className={`text-2xl font-bold ${ELEMENT_COLORS[element].text}`}
-                    >
+                    <span className={`text-2xl font-bold ${ELEMENT_COLORS[element].text}`}>
                       {element}
                     </span>
                   </div>
@@ -349,9 +331,7 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
                     key={element}
                     className={`${ELEMENT_COLORS[element].bg} ${ELEMENT_COLORS[element].border} border-2 rounded-lg px-4 py-2`}
                   >
-                    <span
-                      className={`text-2xl font-bold ${ELEMENT_COLORS[element].text}`}
-                    >
+                    <span className={`text-2xl font-bold ${ELEMENT_COLORS[element].text}`}>
                       {element}
                     </span>
                   </div>
@@ -365,9 +345,7 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
         </div>
       )}
 
-      <h2 className="text-2xl font-bold text-center mb-6 text-ink-black">
-        五行分佈 Five Elements
-      </h2>
+      <h2 className="text-2xl font-bold text-center mb-6 text-ink-black">五行分佈 Five Elements</h2>
 
       {/* 五行統計圖 */}
       <div className="grid grid-cols-5 gap-4 mb-6">
@@ -381,15 +359,9 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
               key={element}
               className={`${colors.bg} ${colors.border} border-2 rounded-lg p-4 text-center transition-all duration-300 hover:scale-105`}
             >
-              <div className={`text-3xl font-bold ${colors.text} mb-2`}>
-                {element}
-              </div>
-              <div className="text-4xl font-bold text-gray-800 mb-1">
-                {count}
-              </div>
-              <div className={`text-sm font-medium ${colors.text}`}>
-                {strength}
-              </div>
+              <div className={`text-3xl font-bold ${colors.text} mb-2`}>{element}</div>
+              <div className="text-4xl font-bold text-gray-800 mb-1">{count}</div>
+              <div className={`text-sm font-medium ${colors.text}`}>{strength}</div>
             </div>
           );
         })}
@@ -398,12 +370,8 @@ const FiveElementsDisplay: React.FC<{ result: BaZiResultType }> = ({ result }) =
       {/* 缺失五行提示 */}
       {missingElements.length > 0 && (
         <div className="bg-orange-50 border-2 border-orange-200 rounded-lg p-4 text-center">
-          <div className="text-sm text-orange-600 font-medium mb-1">
-            五行缺失
-          </div>
-          <div className="text-xl font-bold text-orange-800">
-            {missingElements.join('、')}
-          </div>
+          <div className="text-sm text-orange-600 font-medium mb-1">五行缺失</div>
+          <div className="text-xl font-bold text-orange-800">{missingElements.join('、')}</div>
         </div>
       )}
 
@@ -426,7 +394,7 @@ const ShenShaDisplay: React.FC<{ shenSha: BaZiShenSha[] }> = ({ shenSha }) => {
     items: BaZiShenSha[],
     title: string,
     subtitle: string,
-    colorKey: '吉' | '中' | '凶'
+    colorKey: '吉' | '中' | '凶',
   ) => {
     const colors = SHENSHA_TYPE_COLORS[colorKey];
     return (
@@ -438,15 +406,10 @@ const ShenShaDisplay: React.FC<{ shenSha: BaZiShenSha[] }> = ({ shenSha }) => {
         <div className="space-y-3">
           {items.length > 0 ? (
             items.map((s, index) => (
-              <div
-                key={index}
-                className={`${colors.badge} border rounded-lg p-3`}
-              >
+              <div key={index} className={`${colors.badge} border rounded-lg p-3`}>
                 <div className="flex items-center justify-between mb-1">
                   <span className={`font-bold ${colors.text}`}>{s.name}</span>
-                  <span className="text-xs text-gray-500">
-                    {s.positions.join('、')}
-                  </span>
+                  <span className="text-xs text-gray-500">{s.positions.join('、')}</span>
                 </div>
                 <div className="text-xs text-gray-600">{s.description}</div>
               </div>
@@ -461,9 +424,7 @@ const ShenShaDisplay: React.FC<{ shenSha: BaZiShenSha[] }> = ({ shenSha }) => {
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-6 mb-8 border border-gray-200">
-      <h2 className="text-2xl font-bold text-center mb-6 text-ink-black">
-        八字神煞 BaZi Shen Sha
-      </h2>
+      <h2 className="text-2xl font-bold text-center mb-6 text-ink-black">八字神煞 BaZi Shen Sha</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {renderShenShaGroup(auspicious, '吉神', 'Auspicious', '吉')}
@@ -472,7 +433,8 @@ const ShenShaDisplay: React.FC<{ shenSha: BaZiShenSha[] }> = ({ shenSha }) => {
       </div>
 
       <div className="text-center mt-4 text-sm text-gray-500">
-        共 {shenSha.length} 個神煞（吉 {auspicious.length} / 中 {neutral.length} / 凶 {inauspicious.length}）
+        共 {shenSha.length} 個神煞（吉 {auspicious.length} / 中 {neutral.length} / 凶{' '}
+        {inauspicious.length}）
       </div>
     </div>
   );
@@ -482,18 +444,12 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
   const [selectedShenSha, setSelectedShenSha] = useState<BaZiShenSha | null>(null);
 
   // 將神煞按照柱位置分組 (使用 useMemo 優化性能)
-  const shenShaByPillar = useMemo(
-    () => groupShenShaByPillar(result.shenSha),
-    [result.shenSha]
-  );
+  const shenShaByPillar = useMemo(() => groupShenShaByPillar(result.shenSha), [result.shenSha]);
 
   return (
     <div className="w-full max-w-6xl mx-auto mt-12 animate-fade-in">
       {/* 神煞詳細資料彈出視窗 */}
-      <ShenShaModal
-        shenSha={selectedShenSha}
-        onClose={() => setSelectedShenSha(null)}
-      />
+      <ShenShaModal shenSha={selectedShenSha} onClose={() => setSelectedShenSha(null)} />
 
       {/* 基本資訊 */}
       <div className="bg-white rounded-lg shadow-lg p-6 mb-8 border border-gray-200">
@@ -517,8 +473,18 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
       {result.correctionInfo && (
         <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-lg shadow-md p-4 mb-8 border border-blue-200">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              className="w-5 h-5 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             <span className="text-sm font-semibold text-blue-800">
               已校正經度與日光節約時間 (DST)
@@ -535,14 +501,19 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
             </div>
             <div className="bg-white/60 rounded-md p-2">
               <div className="text-gray-500 text-xs mb-1">DST 狀態</div>
-              <div className={`font-medium ${result.correctionInfo.isDST ? 'text-orange-600' : 'text-gray-600'}`}>
-                {result.correctionInfo.isDST ? `夏令時間 (+${result.correctionInfo.dstOffsetMinutes}分鐘)` : '標準時間'}
+              <div
+                className={`font-medium ${result.correctionInfo.isDST ? 'text-orange-600' : 'text-gray-600'}`}
+              >
+                {result.correctionInfo.isDST
+                  ? `夏令時間 (+${result.correctionInfo.dstOffsetMinutes}分鐘)`
+                  : '標準時間'}
               </div>
             </div>
             <div className="bg-white/60 rounded-md p-2">
               <div className="text-gray-500 text-xs mb-1">經度校正</div>
               <div className="font-medium text-gray-800">
-                {result.correctionInfo.longitudeOffsetMinutes >= 0 ? '+' : ''}{result.correctionInfo.longitudeOffsetMinutes.toFixed(1)} 分鐘
+                {result.correctionInfo.longitudeOffsetMinutes >= 0 ? '+' : ''}
+                {result.correctionInfo.longitudeOffsetMinutes.toFixed(1)} 分鐘
               </div>
             </div>
           </div>
@@ -551,9 +522,7 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
 
       {/* 四柱展示 */}
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-center mb-8 text-ink-black">
-          四柱八字
-        </h2>
+        <h2 className="text-3xl font-bold text-center mb-8 text-ink-black">四柱八字</h2>
 
         <div className="grid grid-cols-4 gap-2 md:gap-6">
           <PillarCard

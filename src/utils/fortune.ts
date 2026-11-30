@@ -69,10 +69,14 @@ export interface FortuneYear {
 
 // 天干相沖（隔六位且五行相剋）
 const STEM_CLASHES: Record<string, string> = {
-  甲: '庚', 庚: '甲',
-  乙: '辛', 辛: '乙',
-  丙: '壬', 壬: '丙',
-  丁: '癸', 癸: '丁',
+  甲: '庚',
+  庚: '甲',
+  乙: '辛',
+  辛: '乙',
+  丙: '壬',
+  壬: '丙',
+  丁: '癸',
+  癸: '丁',
 };
 
 /** 從排盤結果取出流運計算需要的資料 */
@@ -90,7 +94,11 @@ export function getChartContext(result: BaZiResult): ChartContext | null {
   };
 }
 
-function elementFactor(char: string, element: FiveElement | null, chart: ChartContext): FortuneFactor | null {
+function elementFactor(
+  char: string,
+  element: FiveElement | null,
+  chart: ChartContext,
+): FortuneFactor | null {
   if (!element) return null;
   if (chart.favorable.includes(element)) return { label: `${char}${element}為喜神`, delta: 1 };
   if (chart.unfavorable.includes(element)) return { label: `${char}${element}為忌神`, delta: -1 };
@@ -171,7 +179,7 @@ export function buildFortuneYear(year: number, chart: ChartContext): FortuneYear
         rating: rateGanZhi(
           dayCycle.getHeavenStem().getName(),
           dayCycle.getEarthBranch().getName(),
-          chart
+          chart,
         ),
       });
     }
@@ -183,7 +191,7 @@ export function buildFortuneYear(year: number, chart: ChartContext): FortuneYear
       rating: rateGanZhi(
         monthCycle.getHeavenStem().getName(),
         monthCycle.getEarthBranch().getName(),
-        chart
+        chart,
       ),
       days,
     });
@@ -194,7 +202,7 @@ export function buildFortuneYear(year: number, chart: ChartContext): FortuneYear
     rating: rateGanZhi(
       yearCycle.getHeavenStem().getName(),
       yearCycle.getEarthBranch().getName(),
-      chart
+      chart,
     ),
     months,
   };

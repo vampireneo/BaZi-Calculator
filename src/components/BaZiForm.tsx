@@ -101,16 +101,12 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
   return (
     <div className="w-full max-w-2xl mx-auto">
       <div className="bg-white shadow-lg rounded-lg p-8 border border-gray-200 transition-all duration-300 hover:shadow-xl">
-        <h2 className="text-3xl font-bold text-center mb-8 text-ink-black">
-          八字排盤
-        </h2>
+        <h2 className="text-3xl font-bold text-center mb-8 text-ink-black">八字排盤</h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* 性別選擇 */}
           <div className="space-y-2">
-            <label className="block text-sm font-semibold text-ink-black">
-              性別 Gender
-            </label>
+            <label className="block text-sm font-semibold text-ink-black">性別 Gender</label>
             <div className="flex gap-4">
               <button
                 type="button"
@@ -153,9 +149,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 </option>
               ))}
             </select>
-            <p className="text-xs text-gray-500">
-              用於計算真太陽時，自動處理日光節約時間 (DST)
-            </p>
+            <p className="text-xs text-gray-500">用於計算真太陽時，自動處理日光節約時間 (DST)</p>
           </div>
 
           {/* 出生日期 */}
