@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useEffectEvent } from 'react';
 import type { BirthInfo } from '../utils/baziHelper';
 import { CITIES, getCityByKey, getDefaultCity } from '../utils/cities';
 
@@ -18,69 +18,51 @@ interface SavedFormData {
   cityKey: string;
 }
 
+// 從 localStorage 讀取已保存的表單資料（失敗時回傳 null）
+function loadSavedFormData(): SavedFormData | null {
+  try {
+    const savedData = localStorage.getItem(BAZI_FORM_DATA_KEY);
+    return savedData ? (JSON.parse(savedData) as SavedFormData) : null;
+  } catch (error) {
+    console.error('Failed to load saved form data:', error);
+    return null;
+  }
+}
+
 export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
-  const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [year, setYear] = useState<string>('');
-  const [month, setMonth] = useState<string>('');
-  const [day, setDay] = useState<string>('');
-  const [hour, setHour] = useState<string>('');
-  const [minute, setMinute] = useState<string>('');
-  const [cityKey, setCityKey] = useState<string>(getDefaultCity().key);
-  const isInitialMount = useRef(true);
+  // 只在初次渲染時讀取一次，作為各欄位的初始值
+  const [saved] = useState(loadSavedFormData);
+  const [gender, setGender] = useState<'male' | 'female'>(saved?.gender ?? 'male');
+  const [year, setYear] = useState<string>(saved?.year ?? '');
+  const [month, setMonth] = useState<string>(saved?.month ?? '');
+  const [day, setDay] = useState<string>(saved?.day ?? '');
+  const [hour, setHour] = useState<string>(saved?.hour ?? '');
+  const [minute, setMinute] = useState<string>(saved?.minute ?? '');
+  const [cityKey, setCityKey] = useState<string>(saved?.cityKey || getDefaultCity().key);
 
-  // 從 localStorage 載入已保存的表單資料
+  // 以最新的 onCalculate 自動計算已保存的命盤
+  const autoCalculate = useEffectEvent((formData: SavedFormData) => {
+    const selectedCity = getCityByKey(formData.cityKey) || getDefaultCity();
+    onCalculate({
+      gender: formData.gender,
+      year: parseInt(formData.year),
+      month: parseInt(formData.month),
+      day: parseInt(formData.day),
+      hour: parseInt(formData.hour),
+      minute: parseInt(formData.minute),
+      city: selectedCity,
+    });
+  });
+
+  // 掛載時：如果所有必填欄位都有值，自動計算命盤（只執行一次）
   useEffect(() => {
-    try {
-      const savedData = localStorage.getItem(BAZI_FORM_DATA_KEY);
-      if (savedData) {
-        const formData: SavedFormData = JSON.parse(savedData);
-
-        // 恢復表單欄位
-        setGender(formData.gender);
-        setYear(formData.year);
-        setMonth(formData.month);
-        setDay(formData.day);
-        setHour(formData.hour);
-        setMinute(formData.minute);
-        setCityKey(formData.cityKey || getDefaultCity().key);
-
-        // 如果所有必填欄位都有值，自動計算命盤
-        if (
-          formData.year &&
-          formData.month &&
-          formData.day &&
-          formData.hour &&
-          formData.minute
-        ) {
-          // 延遲執行以確保狀態已更新
-          setTimeout(() => {
-            const selectedCity = getCityByKey(formData.cityKey) || getDefaultCity();
-            const birthInfo: BirthInfo = {
-              gender: formData.gender,
-              year: parseInt(formData.year),
-              month: parseInt(formData.month),
-              day: parseInt(formData.day),
-              hour: parseInt(formData.hour),
-              minute: parseInt(formData.minute),
-              city: selectedCity,
-            };
-            onCalculate(birthInfo);
-          }, 100);
-        }
-      }
-    } catch (error) {
-      console.error('Failed to load saved form data:', error);
+    if (saved?.year && saved.month && saved.day && saved.hour && saved.minute) {
+      autoCalculate(saved);
     }
-  }, [onCalculate]);
+  }, [saved]);
 
   // 當表單資料變更時，保存到 localStorage
   useEffect(() => {
-    // 跳過初次掛載時的保存
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
-
     const formData: SavedFormData = {
       gender,
       year,
@@ -98,7 +80,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
     }
   }, [gender, year, month, day, hour, minute, cityKey]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const selectedCity = getCityByKey(cityKey) || getDefaultCity();
