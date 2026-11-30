@@ -22,7 +22,7 @@ const BRANCH_MONTH_NAMES = ['寅', '卯', '辰', '巳', '午', '未', '申', '�
 
 const LevelBadge: React.FC<{ level: FortuneLevel; size?: 'sm' | 'lg' }> = ({ level, size = 'sm' }) => (
   <span
-    className={`inline-block border rounded font-bold ${LEVEL_STYLES[level].badge} ${
+    className={`inline-block border rounded-sm font-bold ${LEVEL_STYLES[level].badge} ${
       size === 'lg' ? 'text-2xl px-3 py-1' : 'text-xs px-1.5'
     }`}
   >
@@ -98,7 +98,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
           <select
             value={year}
             onChange={(e) => changeYear(parseInt(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-1"
+            className="border border-gray-300 rounded-sm px-2 py-1"
           >
             {yearOptions.map((y) => (
               <option key={y} value={y}>
@@ -107,7 +107,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
             ))}
           </select>
         </label>
-        <div className="flex rounded border border-gray-300 overflow-hidden text-sm">
+        <div className="flex rounded-sm border border-gray-300 overflow-hidden text-sm">
           {(
             [
               ['key', '重點（只顯吉凶）'],
@@ -197,7 +197,7 @@ export const FortuneCalendar: React.FC<{ result: BaZiResult }> = ({ result }) =>
               key={d.date}
               type="button"
               onClick={() => setSelectedDay(isSelected ? null : d)}
-              className={`border rounded p-1 min-h-14 flex flex-col items-center justify-start ${
+              className={`border rounded-sm p-1 min-h-14 flex flex-col items-center justify-start ${
                 showLevel ? LEVEL_STYLES[d.rating.level].cell : 'bg-white border-gray-200'
               } ${isSelected ? 'ring-2 ring-ink-black' : ''} ${d.date === today ? 'font-bold underline' : ''}`}
             >

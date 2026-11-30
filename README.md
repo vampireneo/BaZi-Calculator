@@ -25,7 +25,7 @@
 - **框架**: React 19
 - **構建工具**: Vite
 - **語言**: TypeScript
-- **樣式**: Tailwind CSS 3.x
+- **樣式**: Tailwind CSS 4.x
 - **核心算法**: tyme4ts (八字計算)
 - **時區處理**: Luxon (真太陽時校正)
 - **測試框架**: Vitest

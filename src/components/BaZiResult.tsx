@@ -196,7 +196,7 @@ const PillarCard: React.FC<{
         <div className="mt-4">
           <div className="text-center">
             <div className="text-xs text-gray-500 mb-1">納音</div>
-            <div className="inline-block bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-300 rounded-lg px-3 py-1.5">
+            <div className="inline-block bg-linear-to-r from-amber-100 to-yellow-100 border-2 border-amber-300 rounded-lg px-3 py-1.5">
               <span className="text-sm font-bold text-amber-800">{pillar.nayin}</span>
             </div>
           </div>
@@ -215,7 +215,7 @@ const PillarCard: React.FC<{
                     {hiddenStem.stem}
                   </span>
                   {hiddenStem.tenGod && (
-                    <span className="text-xs bg-purple-50 text-purple-600 px-2 py-0.5 rounded border border-purple-200">
+                    <span className="text-xs bg-purple-50 text-purple-600 px-2 py-0.5 rounded-sm border border-purple-200">
                       {hiddenStem.tenGod}
                     </span>
                   )}
@@ -238,7 +238,7 @@ const PillarCard: React.FC<{
                   <button
                     key={`${s.name}-${index}`}
                     onClick={() => onShenShaClick?.(s)}
-                    className={`text-xs ${colors.badge} ${colors.text} px-2 py-1 rounded border cursor-pointer hover:scale-110 hover:shadow-md transition-all duration-200`}
+                    className={`text-xs ${colors.badge} ${colors.text} px-2 py-1 rounded-sm border cursor-pointer hover:scale-110 hover:shadow-md transition-all duration-200`}
                     aria-label={`查看 ${s.name} 的詳細資料`}
                     title="點擊查看詳情"
                   >
@@ -515,7 +515,7 @@ export const BaZiResult: React.FC<BaZiResultProps> = ({ result }) => {
 
       {/* 真太陽時校正資訊 */}
       {result.correctionInfo && (
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg shadow-md p-4 mb-8 border border-blue-200">
+        <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-lg shadow-md p-4 mb-8 border border-blue-200">
           <div className="flex items-center justify-center gap-2 mb-3">
             <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />

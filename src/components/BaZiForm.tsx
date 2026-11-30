@@ -163,7 +163,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
             <select
               value={cityKey}
               onChange={(e) => setCityKey(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors bg-white"
+              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors bg-white"
             >
               {CITIES.map((city) => (
                 <option key={city.key} value={city.key}>
@@ -190,7 +190,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 min="1900"
                 max="2100"
                 required
-                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors"
+                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors"
               />
               <input
                 type="number"
@@ -200,7 +200,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 min="1"
                 max="12"
                 required
-                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors"
+                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors"
               />
               <input
                 type="number"
@@ -210,7 +210,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 min="1"
                 max="31"
                 required
-                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors"
+                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors"
               />
             </div>
           </div>
@@ -229,7 +229,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 min="0"
                 max="23"
                 required
-                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors"
+                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors"
               />
               <input
                 type="number"
@@ -239,7 +239,7 @@ export const BaZiForm: React.FC<BaZiFormProps> = ({ onCalculate }) => {
                 min="0"
                 max="59"
                 required
-                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-ink-red transition-colors"
+                className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-hidden focus:border-ink-red transition-colors"
               />
             </div>
           </div>

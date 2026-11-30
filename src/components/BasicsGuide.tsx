@@ -67,7 +67,7 @@ const Table: React.FC<{ head: string[]; rows: string[][] }> = ({ head, rows }) =
 const Pills: React.FC<{ items: string[] }> = ({ items }) => (
   <div className="flex flex-wrap gap-2">
     {items.map((i) => (
-      <span key={i} className="border border-gray-300 rounded px-2 py-0.5 text-sm">
+      <span key={i} className="border border-gray-300 rounded-sm px-2 py-0.5 text-sm">
         {i}
       </span>
     ))}
@@ -146,7 +146,7 @@ export const BasicsGuide: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="bg-ink-black text-white rounded px-6 py-2"
+                className="bg-ink-black text-white rounded-sm px-6 py-2"
               >
                 我瞭解了
               </button>
