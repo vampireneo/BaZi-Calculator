@@ -23,12 +23,12 @@
 ## 🛠 技術棧
 
 - **框架**: React 19
-- **構建工具**: Vite
+- **構建工具**: Vite+ (Vite、Vitest、Oxlint)
 - **語言**: TypeScript
 - **樣式**: Tailwind CSS 4.x
 - **核心算法**: tyme4ts (八字計算)
 - **時區處理**: Luxon (真太陽時校正)
-- **測試框架**: Vitest
+- **測試框架**: Vitest (透過 Vite+)
 
 ## 📋 功能說明
 
@@ -201,3 +201,4 @@ MIT
 - [Tailwind CSS](https://tailwindcss.com/) - 強大的 CSS 框架
 - [Vite](https://vitejs.dev/) - 快速的構建工具
 - [Vitest](https://vitest.dev/) - 單元測試框架
+- [Vite+](https://viteplus.dev/) - 統一的前端工具鏈

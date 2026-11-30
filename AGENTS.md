@@ -18,16 +18,19 @@ BaZi Calculator (八字排盤) is a comprehensive Chinese astrology web applicat
 ```bash
 npm run dev        # Start development server (http://localhost:5173)
 npm run build      # Type-check with tsc and build for production
-npm run lint       # Run ESLint
+npm run lint       # Lint with Oxlint (vp lint)
 npm run test       # Run tests in watch mode
 npm run test:run   # Run tests once
 npm run preview    # Preview production build
+npx vp check --no-fmt  # Lint + type-check together
 ```
 
 Run a single test file:
 ```bash
-npx vitest run src/utils/baziHelper.test.ts
+npx vp test run src/utils/baziHelper.test.ts
 ```
+
+Tooling is [Vite+](https://viteplus.dev) (`vite-plus`): dev/build/test/lint all go through the `vp` CLI. Lint and format config live in `vite.config.ts` (`lint` and `fmt` blocks); there is no ESLint or Prettier config. Test files import from `vite-plus/test`, not `vitest`.
 
 ## Architecture
 
@@ -56,7 +59,7 @@ npx vitest run src/utils/baziHelper.test.ts
 
 - **tyme4ts**: Core library for Chinese calendar and BaZi calculations
 - **luxon**: Timezone and DST handling for true solar time
-- UI: React 19, Tailwind CSS, Vite
+- UI: React 19, Tailwind CSS 4, Vite+ (Vite, Vitest, Oxlint)
 
 ### Data Structures
 
@@ -151,7 +154,7 @@ src/
 
 ## Testing
 
-The project has comprehensive test coverage using Vitest:
+The project has comprehensive test coverage using Vitest (via Vite+):
 
 **Test Files**:
 - `baziHelper.test.ts`: Core BaZi calculation tests
@@ -169,7 +172,7 @@ The project has comprehensive test coverage using Vitest:
 ```bash
 npm run test        # Watch mode
 npm run test:run    # Single run
-npx vitest run src/utils/baziHelper.test.ts  # Single file
+npx vp test run src/utils/baziHelper.test.ts  # Single file
 ```
 
 ## Implementation Notes
