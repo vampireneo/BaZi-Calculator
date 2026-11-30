@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { BaZiForm } from './components/BaZiForm';
 import { BaZiResult } from './components/BaZiResult';
+import { FortuneCalendar } from './components/FortuneCalendar';
+import { BasicsGuide } from './components/BasicsGuide';
 import { calculateBaZi, validateBirthInfo } from './utils/baziHelper';
 import type { BirthInfo, BaZiResult as BaZiResultType } from './utils/baziHelper';
 
@@ -40,6 +42,9 @@ function App() {
           <p className="text-lg text-gray-600">
             BaZi Calculator - 傳統命理推算工具
           </p>
+          <div className="mt-4">
+            <BasicsGuide />
+          </div>
         </div>
 
         {/* 表單 */}
@@ -56,6 +61,9 @@ function App() {
 
         {/* 結果展示 */}
         {result && <BaZiResult result={result} />}
+
+        {/* 流年流月吉凶 */}
+        {result && <FortuneCalendar result={result} />}
 
         {/* 頁腳 */}
         <footer className="mt-16 text-center text-sm text-gray-500">
